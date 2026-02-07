@@ -599,6 +599,49 @@
             <button class="button button-primary" type="button" data-scroll-target="#email">Contact Sales</button>
           </article>
         </div>
+
+        <div class="pricing-compare glass">
+          <h3>Plan Comparison</h3>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <caption class="sr-only">Feature comparison across Starter, Growth, and Scale plans</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Starter</th>
+                  <th scope="col">Growth</th>
+                  <th scope="col">Scale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Data Sources</th>
+                  <td>Up to 3</td>
+                  <td>Unlimited</td>
+                  <td>Unlimited</td>
+                </tr>
+                <tr>
+                  <th scope="row">Board Exports</th>
+                  <td>Basic PDF</td>
+                  <td>Advanced Templates</td>
+                  <td>Custom Pack Builder</td>
+                </tr>
+                <tr>
+                  <th scope="row">Onboarding</th>
+                  <td>Self-serve</td>
+                  <td>Priority Mapping</td>
+                  <td>Dedicated Success Manager</td>
+                </tr>
+                <tr>
+                  <th scope="row">Access Control</th>
+                  <td>Standard</td>
+                  <td>Role-based</td>
+                  <td>Role-based + SSO</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <section id="roi-calculator" class="section container roi-wrap glass" data-reveal>
@@ -644,6 +687,17 @@
         <div class="section-head">
           <p class="eyebrow">FAQ</p>
           <h2>Common questions from founder teams.</h2>
+        </div>
+        <div class="faq-search-wrap">
+          <label class="sr-only" for="faq-search">Search FAQ</label>
+          <input
+            id="faq-search"
+            class="faq-search"
+            type="search"
+            placeholder="Search questions (setup, pricing, board, metrics...)"
+            autocomplete="off"
+          />
+          <p class="faq-meta" data-faq-meta aria-live="polite">Showing all questions.</p>
         </div>
         <div class="faq-list">
           <details class="glass faq-item">

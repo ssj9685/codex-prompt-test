@@ -1042,6 +1042,44 @@ input[type="email"]::placeholder {
   margin-top: 1rem;
 }
 
+.pricing-compare {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.compare-table-wrap {
+  margin-top: 0.65rem;
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+.compare-table th,
+.compare-table td {
+  border-top: 1px solid rgba(39, 72, 90, 0.15);
+  padding: 0.62rem 0.58rem;
+  text-align: left;
+}
+
+.compare-table thead th {
+  border-top: 0;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.compare-table tbody th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.compare-table td {
+  color: var(--text);
+}
+
 .roi-wrap {
   padding: clamp(1.2rem, 2.8vw, 1.9rem);
 }
@@ -1246,6 +1284,26 @@ input[type="email"]::placeholder {
 .faq-list {
   display: grid;
   gap: 0.7rem;
+}
+
+.faq-search-wrap {
+  margin-bottom: 0.8rem;
+}
+
+.faq-search {
+  width: min(560px, 100%);
+  border: 1px solid rgba(38, 74, 91, 0.25);
+  border-radius: 12px;
+  padding: 0.68rem 0.82rem;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--text);
+  font: inherit;
+}
+
+.faq-meta {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
 .faq-item {

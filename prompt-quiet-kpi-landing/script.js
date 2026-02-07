@@ -263,6 +263,8 @@ function setPersonaTab(personaId) {
     }
   });
 
+  applyPersonaPreset(personaId);
+
   if (heroPanel) {
     heroPanel.classList.remove('is-updating');
     void heroPanel.offsetWidth;
@@ -676,6 +678,8 @@ const roiHoursNode = document.querySelector('[data-roi-value="hours"]');
 const roiAnnualNode = document.querySelector('[data-roi-value="annual"]');
 const roiPlanNode = document.querySelector('[data-roi-value="plan"]');
 const planCards = Array.from(document.querySelectorAll('.price-card[data-plan]'));
+const faqSearchInput = document.querySelector('#faq-search');
+const faqMetaNode = document.querySelector('[data-faq-meta]');
 
 function formatCurrency(amount) {
   return new Intl.NumberFormat('en-US', {
@@ -760,6 +764,37 @@ function updateRoi() {
 
 updateRoi();
 
+const personaRoiPresets = {
+  founder: { team: 8, hours: 3, rate: 95 },
+  ops: { team: 12, hours: 4.5, rate: 75 },
+  finance: { team: 6, hours: 2.5, rate: 130 }
+};
+
+function applyPersonaPreset(personaId) {
+  const preset = personaRoiPresets[personaId];
+  if (!preset) {
+    return;
+  }
+
+  const teamInput = document.querySelector('#roi-team-size');
+  const hoursInput = document.querySelector('#roi-hours');
+  const rateInput = document.querySelector('#roi-rate');
+
+  if (!teamInput || !hoursInput || !rateInput) {
+    return;
+  }
+
+  teamInput.value = String(preset.team);
+  hoursInput.value = String(preset.hours);
+  rateInput.value = String(preset.rate);
+
+  queueMicrotask(() => {
+    if (typeof updateRoi === 'function') {
+      updateRoi();
+    }
+  });
+}
+
 const mobileCta = document.querySelector('[data-mobile-cta]');
 const emailField = document.querySelector('#email');
 const footerNode = document.querySelector('footer');
@@ -830,6 +865,34 @@ faqItems.forEach((item) => {
     });
   });
 });
+
+if (faqSearchInput) {
+  faqSearchInput.addEventListener('input', () => {
+    const query = faqSearchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    faqItems.forEach((item) => {
+      const summaryText = item.querySelector('summary')?.textContent?.toLowerCase() || '';
+      const bodyText = item.querySelector('p')?.textContent?.toLowerCase() || '';
+      const visible = query.length === 0 || summaryText.includes(query) || bodyText.includes(query);
+      item.hidden = !visible;
+
+      if (visible) {
+        visibleCount += 1;
+      }
+    });
+
+    if (faqMetaNode) {
+      if (query.length === 0) {
+        faqMetaNode.textContent = 'Showing all questions.';
+      } else if (visibleCount === 0) {
+        faqMetaNode.textContent = `No matches for "${query}".`;
+      } else {
+        faqMetaNode.textContent = `Showing ${visibleCount} result${visibleCount === 1 ? '' : 's'} for "${query}".`;
+      }
+    }
+  });
+}
 
 const emailCaptureForm = document.querySelector('.email-capture');
 const formFeedback = document.querySelector('.form-feedback');
