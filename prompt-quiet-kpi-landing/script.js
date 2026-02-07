@@ -168,9 +168,11 @@ const panelSignalNodes = Array.from(document.querySelectorAll('[data-panel-signa
 const panelLabelNodes = Array.from(document.querySelectorAll('[data-panel-label]'));
 const panelValueNodes = Array.from(document.querySelectorAll('[data-panel-value]'));
 const panelTrendNodes = Array.from(document.querySelectorAll('[data-panel-trend]'));
+const heroSubmitButton = document.querySelector('[data-hero-submit]');
 const personaConfigs = {
   founder: {
     copy: 'Founder mode: highlights only the 3 metrics that need Monday decisions.',
+    ctaLabel: 'Get Founder Digest',
     mode: 'Founder',
     rows: [
       { label: 'MRR', value: '$214.9k', trend: '+6.8%', trendClass: 'up' },
@@ -184,6 +186,7 @@ const personaConfigs = {
   },
   ops: {
     copy: 'Ops mode: emphasizes execution blockers, velocity shifts, and ownership gaps.',
+    ctaLabel: 'Get Ops Digest',
     mode: 'Ops',
     rows: [
       { label: 'Avg Setup Time', value: '8.4 min', trend: '-1.6 min', trendClass: 'up' },
@@ -197,6 +200,7 @@ const personaConfigs = {
   },
   finance: {
     copy: 'Finance mode: surfaces cash impact, churn exposure, and forecast confidence.',
+    ctaLabel: 'Get Finance Digest',
     mode: 'Finance',
     rows: [
       { label: 'Net Revenue Retention', value: '112%', trend: '+3 pts', trendClass: 'up' },
@@ -231,6 +235,10 @@ function setPersonaTab(personaId) {
 
   if (personaCopy) {
     personaCopy.textContent = config.copy;
+  }
+
+  if (heroSubmitButton && config.ctaLabel) {
+    heroSubmitButton.textContent = config.ctaLabel;
   }
 
   if (panelModeNode) {
@@ -632,6 +640,8 @@ const readinessScoreNode = document.querySelector('[data-readiness-score]');
 const readinessStatusNode = document.querySelector('[data-readiness-status]');
 const readinessFillNode = document.querySelector('[data-readiness-fill]');
 const readinessCopyNode = document.querySelector('[data-readiness-copy]');
+const readinessActionsNode = document.querySelector('[data-readiness-actions]');
+const readinessCtaButton = document.querySelector('[data-readiness-cta]');
 
 const readinessPresets = {
   weekly: [true, true, true, false, false],
@@ -677,6 +687,36 @@ function updateReadinessScore() {
 
   if (readinessCopyNode) {
     readinessCopyNode.textContent = copy;
+  }
+
+  if (readinessCtaButton) {
+    if (score >= 80) {
+      readinessCtaButton.textContent = 'Get My Scale Plan';
+    } else if (score >= 60) {
+      readinessCtaButton.textContent = 'Get My Optimization Plan';
+    } else {
+      readinessCtaButton.textContent = 'Get My Setup Plan';
+    }
+  }
+
+  if (readinessActionsNode) {
+    const pendingActions = readinessChecks
+      .filter((input) => !input.checked)
+      .map((input) => input.dataset.readinessAction || '')
+      .filter(Boolean)
+      .slice(0, 3);
+
+    const items = pendingActions.length > 0
+      ? pendingActions
+      : ['Your KPI operating rhythm is healthy. Focus now on board automation and ongoing optimization.'];
+
+    readinessActionsNode.replaceChildren(
+      ...items.map((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      })
+    );
   }
 }
 

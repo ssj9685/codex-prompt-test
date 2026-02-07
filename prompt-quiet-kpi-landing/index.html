@@ -124,7 +124,7 @@
               placeholder="Enter your work email"
               required
             />
-            <button class="button button-primary" type="submit">Get Weekly Digest</button>
+            <button class="button button-primary" type="submit" data-hero-submit>Get Weekly Digest</button>
           </form>
           <p class="form-feedback" role="status" aria-live="polite"></p>
           <p class="micro-note">No credit card required. Cancel anytime.</p>
@@ -571,23 +571,55 @@
           <div class="readiness-grid">
             <form class="readiness-form" action="#" method="get" onsubmit="return false;">
               <label>
-                <input type="checkbox" name="readiness-kpi-definitions" value="1" data-readiness-check checked />
+                <input
+                  type="checkbox"
+                  name="readiness-kpi-definitions"
+                  value="1"
+                  data-readiness-check
+                  data-readiness-action="Finalize KPI glossary and circulate it to product, ops, and finance."
+                  checked
+                />
                 KPI definitions are documented and shared across teams.
               </label>
               <label>
-                <input type="checkbox" name="readiness-data-integration" value="1" data-readiness-check checked />
+                <input
+                  type="checkbox"
+                  name="readiness-data-integration"
+                  value="1"
+                  data-readiness-check
+                  data-readiness-action="Connect remaining systems and validate field mapping before next review."
+                  checked
+                />
                 Billing, product, CRM, and support data are connected.
               </label>
               <label>
-                <input type="checkbox" name="readiness-weekly-owner" value="1" data-readiness-check />
+                <input
+                  type="checkbox"
+                  name="readiness-weekly-owner"
+                  value="1"
+                  data-readiness-check
+                  data-readiness-action="Assign one KPI meeting owner and lock a recurring weekly decision slot."
+                />
                 Weekly KPI review has a single owner and a fixed agenda.
               </label>
               <label>
-                <input type="checkbox" name="readiness-board-template" value="1" data-readiness-check />
+                <input
+                  type="checkbox"
+                  name="readiness-board-template"
+                  value="1"
+                  data-readiness-check
+                  data-readiness-action="Build one reusable board pack template with variance commentary."
+                />
                 Board reporting templates are standardized and reusable.
               </label>
               <label>
-                <input type="checkbox" name="readiness-alerts" value="1" data-readiness-check />
+                <input
+                  type="checkbox"
+                  name="readiness-alerts"
+                  value="1"
+                  data-readiness-check
+                  data-readiness-action="Define alert thresholds and an escalation owner for each critical KPI."
+                />
                 Alert thresholds and escalation actions are actively maintained.
               </label>
             </form>
@@ -602,7 +634,13 @@
               <p class="readiness-copy" data-readiness-copy>
                 Your base is in place. Next step is assigning one KPI owner and a weekly decision cadence.
               </p>
-              <button class="button button-primary" type="button" data-scroll-target="#email">
+              <p class="readiness-actions-title">Recommended next actions</p>
+              <ul class="readiness-actions" data-readiness-actions>
+                <li>Assign one KPI owner and a weekly decision cadence.</li>
+                <li>Standardize board reporting template and commentary format.</li>
+                <li>Define threshold-driven escalation for retention and conversion risk.</li>
+              </ul>
+              <button class="button button-primary" type="button" data-readiness-cta data-scroll-target="#email">
                 Get My Setup Plan
               </button>
             </aside>
