@@ -438,6 +438,10 @@ input[type="email"]::placeholder {
   font-weight: 600;
 }
 
+.hero-panel.is-updating {
+  animation: panelPulse 360ms ease;
+}
+
 .kpi-list {
   margin: 0;
   padding: 0;
@@ -1332,10 +1336,14 @@ input[type="email"]::placeholder {
   display: none;
   gap: 0.45rem;
   z-index: 40;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms ease, transform 220ms ease;
 }
 
 .mobile-cta.is-hidden {
   opacity: 0;
+  transform: translateY(12px);
   pointer-events: none;
 }
 
@@ -1387,6 +1395,18 @@ input[type="email"]::placeholder {
 
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes panelPulse {
+  from {
+    transform: translateY(6px);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 

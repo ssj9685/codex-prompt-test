@@ -161,13 +161,61 @@ updateCurrentNavSection();
 
 const personaTabs = Array.from(document.querySelectorAll('[data-persona-tab]'));
 const personaCopy = document.querySelector('[data-persona-copy]');
-const personaMessages = {
-  founder: 'Founder mode: highlights only the 3 metrics that need Monday decisions.',
-  ops: 'Ops mode: emphasizes execution blockers, velocity shifts, and ownership gaps.',
-  finance: 'Finance mode: surfaces cash impact, churn exposure, and forecast confidence.'
+const heroPanel = document.querySelector('.hero-panel');
+const panelModeNode = document.querySelector('[data-panel-mode]');
+const panelInsightNode = document.querySelector('[data-panel-insight]');
+const panelSignalNodes = Array.from(document.querySelectorAll('[data-panel-signal]'));
+const panelLabelNodes = Array.from(document.querySelectorAll('[data-panel-label]'));
+const panelValueNodes = Array.from(document.querySelectorAll('[data-panel-value]'));
+const panelTrendNodes = Array.from(document.querySelectorAll('[data-panel-trend]'));
+const personaConfigs = {
+  founder: {
+    copy: 'Founder mode: highlights only the 3 metrics that need Monday decisions.',
+    mode: 'Founder',
+    rows: [
+      { label: 'MRR', value: '$214.9k', trend: '+6.8%', trendClass: 'up' },
+      { label: 'Activation', value: '46%', trend: '+4.1 pts', trendClass: 'up' },
+      { label: 'Trial to Paid', value: '18.2%', trend: '-1.2 pts', trendClass: 'down' },
+      { label: 'At-Risk Accounts', value: '11', trend: 'flat', trendClass: 'neutral' }
+    ],
+    insight:
+      'New onboarding checklist lifted activation for product-led trials, but self-serve conversion dropped after paywall copy changes.',
+    signals: ['Founder-led LinkedIn', 'Fix checkout friction for SMB plans']
+  },
+  ops: {
+    copy: 'Ops mode: emphasizes execution blockers, velocity shifts, and ownership gaps.',
+    mode: 'Ops',
+    rows: [
+      { label: 'Avg Setup Time', value: '8.4 min', trend: '-1.6 min', trendClass: 'up' },
+      { label: 'Onboarding Queue', value: '17', trend: '+3', trendClass: 'down' },
+      { label: 'Support SLA Hit Rate', value: '91%', trend: '+2 pts', trendClass: 'up' },
+      { label: 'Blocked Workflows', value: '4', trend: 'flat', trendClass: 'neutral' }
+    ],
+    insight:
+      'Primary bottleneck is delayed CRM sync during high-signup windows, which is extending onboarding queue time for trial users.',
+    signals: ['In-app checklist reminders', 'Route queue ownership by segment']
+  },
+  finance: {
+    copy: 'Finance mode: surfaces cash impact, churn exposure, and forecast confidence.',
+    mode: 'Finance',
+    rows: [
+      { label: 'Net Revenue Retention', value: '112%', trend: '+3 pts', trendClass: 'up' },
+      { label: 'Gross Margin', value: '79%', trend: '+1.4 pts', trendClass: 'up' },
+      { label: 'Logo Churn Exposure', value: '$19.4k', trend: '-$4.2k', trendClass: 'up' },
+      { label: 'Forecast Variance', value: '6.1%', trend: '+0.8 pts', trendClass: 'down' }
+    ],
+    insight:
+      'Expansion lifted forecast confidence, but variance risk rose in the self-serve cohort where downgrades increased week over week.',
+    signals: ['Annual prepay nudges', 'Tighten self-serve downgrade triggers']
+  }
 };
 
 function setPersonaTab(personaId) {
+  const config = personaConfigs[personaId];
+  if (!config) {
+    return;
+  }
+
   personaTabs.forEach((tab) => {
     const active = tab.dataset.personaTab === personaId;
     tab.classList.toggle('is-active', active);
@@ -175,8 +223,50 @@ function setPersonaTab(personaId) {
     tab.tabIndex = active ? 0 : -1;
   });
 
-  if (personaCopy && personaMessages[personaId]) {
-    personaCopy.textContent = personaMessages[personaId];
+  if (personaCopy) {
+    personaCopy.textContent = config.copy;
+  }
+
+  if (panelModeNode) {
+    panelModeNode.textContent = config.mode;
+  }
+
+  panelLabelNodes.forEach((node, index) => {
+    if (config.rows[index]) {
+      node.textContent = config.rows[index].label;
+    }
+  });
+
+  panelValueNodes.forEach((node, index) => {
+    if (config.rows[index]) {
+      node.textContent = config.rows[index].value;
+    }
+  });
+
+  panelTrendNodes.forEach((node, index) => {
+    if (!config.rows[index]) {
+      return;
+    }
+
+    node.textContent = config.rows[index].trend;
+    node.classList.remove('up', 'down', 'neutral');
+    node.classList.add(config.rows[index].trendClass);
+  });
+
+  if (panelInsightNode) {
+    panelInsightNode.textContent = config.insight;
+  }
+
+  panelSignalNodes.forEach((node, index) => {
+    if (config.signals[index]) {
+      node.textContent = config.signals[index];
+    }
+  });
+
+  if (heroPanel) {
+    heroPanel.classList.remove('is-updating');
+    void heroPanel.offsetWidth;
+    heroPanel.classList.add('is-updating');
   }
 }
 
@@ -463,6 +553,36 @@ reportFilterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     setReportFilter(button.dataset.reportFilter);
   });
+
+  button.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+    const currentIndex = reportFilterButtons.indexOf(button);
+    let nextIndex = currentIndex;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % reportFilterButtons.length;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + reportFilterButtons.length) % reportFilterButtons.length;
+    }
+
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    }
+
+    if (event.key === 'End') {
+      nextIndex = reportFilterButtons.length - 1;
+    }
+
+    const nextButton = reportFilterButtons[nextIndex];
+    setReportFilter(nextButton.dataset.reportFilter);
+    nextButton.focus();
+  });
 });
 
 if (reportFilterButtons.length > 0) {
@@ -645,11 +765,17 @@ const emailField = document.querySelector('#email');
 const footerNode = document.querySelector('footer');
 
 if (mobileCta && 'IntersectionObserver' in window) {
+  let hideForTop = window.scrollY < 300;
   let hideForForm = false;
   let hideForFooter = false;
 
   const updateMobileCtaState = () => {
-    mobileCta.classList.toggle('is-hidden', hideForForm || hideForFooter);
+    mobileCta.classList.toggle('is-hidden', hideForTop || hideForForm || hideForFooter);
+  };
+
+  const updateMobileCtaTopState = () => {
+    hideForTop = window.scrollY < 300;
+    updateMobileCtaState();
   };
 
   if (emailField) {
@@ -683,6 +809,10 @@ if (mobileCta && 'IntersectionObserver' in window) {
 
     footerObserver.observe(footerNode);
   }
+
+  window.addEventListener('scroll', updateMobileCtaTopState, { passive: true });
+  window.addEventListener('resize', updateMobileCtaTopState);
+  updateMobileCtaTopState();
 }
 
 const faqItems = Array.from(document.querySelectorAll('.faq-item'));
