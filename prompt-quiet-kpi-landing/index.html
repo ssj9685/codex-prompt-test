@@ -17,6 +17,9 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="page-bg" aria-hidden="true"></div>
+    <div class="read-progress" aria-hidden="true">
+      <span data-scroll-progress></span>
+    </div>
 
     <p class="announcement container">
       <strong>New:</strong> Board-ready weekly pack export is live for Growth and Scale.
@@ -232,9 +235,24 @@
           <p class="eyebrow">Sample Report Cards</p>
           <h2>Readable snapshots for every growth question.</h2>
         </div>
+        <div class="report-filters" role="toolbar" aria-label="Filter report cards">
+          <button class="report-filter-btn is-active" type="button" data-report-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button class="report-filter-btn" type="button" data-report-filter="growth" aria-pressed="false">
+            Growth
+          </button>
+          <button class="report-filter-btn" type="button" data-report-filter="product" aria-pressed="false">
+            Product
+          </button>
+          <button class="report-filter-btn" type="button" data-report-filter="finance" aria-pressed="false">
+            Finance
+          </button>
+        </div>
+        <p class="filter-meta" data-report-meta aria-live="polite">Showing all report cards.</p>
 
         <div class="cards-grid" data-reveal-group>
-          <article class="glass card" data-reveal>
+          <article class="glass card" data-reveal data-report-tags="growth,finance">
             <h3>Growth Pulse</h3>
             <p>Track MRR, cash runway, and net retention with one weekly movement summary.</p>
             <dl>
@@ -250,7 +268,7 @@
             <div class="meter" aria-hidden="true"><span style="--value: 74%"></span></div>
           </article>
 
-          <article class="glass card" data-reveal>
+          <article class="glass card" data-reveal data-report-tags="growth">
             <h3>Acquisition Lens</h3>
             <p>Understand CAC and channel quality without opening six dashboards every Friday.</p>
             <dl>
@@ -266,7 +284,7 @@
             <div class="meter" aria-hidden="true"><span style="--value: 61%"></span></div>
           </article>
 
-          <article class="glass card" data-reveal>
+          <article class="glass card" data-reveal data-report-tags="product,ops">
             <h3>Product Signals</h3>
             <p>Flag activation bottlenecks and usage drops before they become churn risk.</p>
             <dl>
@@ -282,7 +300,7 @@
             <div class="meter" aria-hidden="true"><span style="--value: 68%"></span></div>
           </article>
 
-          <article class="glass card" data-reveal>
+          <article class="glass card" data-reveal data-report-tags="finance,retention">
             <h3>Retention Watch</h3>
             <p>Surface at-risk segments with context from support, billing events, and product usage.</p>
             <dl>
@@ -538,7 +556,7 @@
         </div>
 
         <div class="pricing-grid">
-          <article class="glass price-card">
+          <article class="glass price-card" data-plan="starter">
             <h3>Starter</h3>
             <p class="price"><span data-price-monthly="$49" data-price-yearly="$39">$49</span><small>/seat</small></p>
             <p class="billing-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly (save 20%)">
@@ -552,7 +570,7 @@
             <button class="button button-primary" type="button" data-scroll-target="#email">Start Free Trial</button>
           </article>
 
-          <article class="glass price-card featured">
+          <article class="glass price-card featured" data-plan="growth">
             <p class="badge">Most Popular</p>
             <h3>Growth</h3>
             <p class="price"><span data-price-monthly="$129" data-price-yearly="$99">$129</span><small>/seat</small></p>
@@ -567,7 +585,7 @@
             <button class="button button-primary" type="button" data-scroll-target="#email">Book Onboarding</button>
           </article>
 
-          <article class="glass price-card">
+          <article class="glass price-card" data-plan="scale">
             <h3>Scale</h3>
             <p class="price"><span data-price-monthly="$249" data-price-yearly="$199">$249</span><small>/seat</small></p>
             <p class="billing-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly (save 20%)">

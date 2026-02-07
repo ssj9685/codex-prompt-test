@@ -1,6 +1,18 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const scrollButtons = Array.from(document.querySelectorAll('[data-scroll-target]'));
+const scrollProgressBar = document.querySelector('[data-scroll-progress]');
+
+function updateScrollProgress() {
+  if (!scrollProgressBar) {
+    return;
+  }
+
+  const root = document.documentElement;
+  const scrollable = root.scrollHeight - root.clientHeight;
+  const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+  scrollProgressBar.style.width = `${progress * 100}%`;
+}
 
 scrollButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -30,6 +42,10 @@ scrollButtons.forEach((button) => {
     }
   });
 });
+
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+window.addEventListener('resize', updateScrollProgress);
+updateScrollProgress();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const topbarActions = document.querySelector('.topbar-actions');
@@ -411,6 +427,48 @@ if (playgroundTabs.length > 0) {
   setPlaygroundTab(playgroundTabs[0].dataset.playgroundTab);
 }
 
+const reportFilterButtons = Array.from(document.querySelectorAll('[data-report-filter]'));
+const reportCards = Array.from(document.querySelectorAll('[data-report-tags]'));
+const reportMeta = document.querySelector('[data-report-meta]');
+
+function setReportFilter(filterName) {
+  reportFilterButtons.forEach((button) => {
+    const active = button.dataset.reportFilter === filterName;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  let visibleCount = 0;
+  reportCards.forEach((card) => {
+    const tags = (card.dataset.reportTags || '').split(',').map((tag) => tag.trim());
+    const visible = filterName === 'all' || tags.includes(filterName);
+    card.hidden = !visible;
+
+    if (visible) {
+      visibleCount += 1;
+    }
+  });
+
+  if (reportMeta) {
+    if (filterName === 'all') {
+      reportMeta.textContent = `Showing all ${visibleCount} report cards.`;
+    } else {
+      const label = filterName[0].toUpperCase() + filterName.slice(1);
+      reportMeta.textContent = `Showing ${visibleCount} ${label.toLowerCase()} report card${visibleCount === 1 ? '' : 's'}.`;
+    }
+  }
+}
+
+reportFilterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    setReportFilter(button.dataset.reportFilter);
+  });
+});
+
+if (reportFilterButtons.length > 0) {
+  setReportFilter('all');
+}
+
 const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
 
 if (!prefersReducedMotion && 'IntersectionObserver' in window && revealNodes.length > 0) {
@@ -497,6 +555,7 @@ const roiMonthlyNode = document.querySelector('[data-roi-value="monthly"]');
 const roiHoursNode = document.querySelector('[data-roi-value="hours"]');
 const roiAnnualNode = document.querySelector('[data-roi-value="annual"]');
 const roiPlanNode = document.querySelector('[data-roi-value="plan"]');
+const planCards = Array.from(document.querySelectorAll('.price-card[data-plan]'));
 
 function formatCurrency(amount) {
   return new Intl.NumberFormat('en-US', {
@@ -516,6 +575,15 @@ function getSuggestedPlan(teamSize) {
   }
 
   return 'Scale';
+}
+
+function setRecommendedPlan(planName) {
+  const normalized = planName.toLowerCase();
+
+  planCards.forEach((card) => {
+    const active = card.dataset.plan === normalized;
+    card.classList.toggle('is-recommended', active);
+  });
 }
 
 function updateRoi() {
@@ -559,6 +627,9 @@ function updateRoi() {
   if (roiPlanNode) {
     roiPlanNode.textContent = getSuggestedPlan(teamSize);
   }
+
+  const recommendedPlan = getSuggestedPlan(teamSize);
+  setRecommendedPlan(recommendedPlan);
 }
 
 [roiTeamSize, roiHours, roiRate].forEach((input) => {
