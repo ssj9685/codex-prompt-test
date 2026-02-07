@@ -10,7 +10,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -18,27 +18,45 @@
     <div class="page-bg" aria-hidden="true"></div>
 
     <header class="topbar container">
-      <a href="#" class="brand">
+      <a href="#" class="brand" aria-label="Quiet KPI Home">
         <span class="brand-mark" aria-hidden="true"></span>
         Quiet KPI
       </a>
       <nav class="topnav" aria-label="Primary">
         <a href="#sample-reports">Reports</a>
+        <a href="#why">How It Works</a>
         <a href="#integrations">Integrations</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <button class="button button-ghost">Book a Demo</button>
+      <button class="button button-ghost" type="button">Book a Demo</button>
     </header>
 
     <main>
       <section class="hero container glass">
-        <div class="hero-content">
+        <div class="hero-content" data-reveal>
           <p class="eyebrow">Founder-Friendly Weekly Metric Digest</p>
-          <h1>Know what moved this week in under three minutes.</h1>
+          <h1>See the week clearly before Monday asks for answers.</h1>
           <p class="hero-copy">
-            Quiet KPI collects your core numbers, writes the narrative for you, and ships one calm digest every Friday.
+            Quiet KPI connects to your stack, explains what moved, and sends one focused Friday digest with metrics,
+            context, and next actions.
           </p>
+
+          <ul class="hero-proof" aria-label="Key proof points">
+            <li>
+              <strong>412</strong>
+              <span>founder teams onboarded</span>
+            </li>
+            <li>
+              <strong>8 min</strong>
+              <span>average setup time</span>
+            </li>
+            <li>
+              <strong>54%</strong>
+              <span>faster weekly reporting</span>
+            </li>
+          </ul>
+
           <form class="email-capture" action="#" method="post">
             <label class="sr-only" for="email">Work email</label>
             <input
@@ -51,19 +69,69 @@
             />
             <button class="button button-primary" type="submit">Get Weekly Digest</button>
           </form>
-          <p class="micro-note">No credit card required. Setup in 8 minutes.</p>
+          <p class="form-feedback" role="status" aria-live="polite"></p>
+          <p class="micro-note">No credit card required. Cancel anytime.</p>
         </div>
-        <div class="hero-panel" aria-label="Sample digest preview">
-          <div class="digest-pill">Week 06 Summary</div>
-          <ul>
-            <li><span>MRR</span><strong>+$14.2k</strong></li>
-            <li><span>Activation</span><strong>46% (+4.1)</strong></li>
-            <li><span>Churn Risk</span><strong>3 accounts</strong></li>
+
+        <aside class="hero-panel" aria-label="Sample digest preview" data-reveal>
+          <div class="panel-head">
+            <span class="digest-pill">Friday Digest</span>
+            <span class="panel-date">Week 06</span>
+          </div>
+
+          <ul class="kpi-list">
+            <li>
+              <span>MRR</span>
+              <strong>$214.9k</strong>
+              <em class="up">+6.8%</em>
+            </li>
+            <li>
+              <span>Activation</span>
+              <strong>46%</strong>
+              <em class="up">+4.1 pts</em>
+            </li>
+            <li>
+              <span>Trial to Paid</span>
+              <strong>18.2%</strong>
+              <em class="down">-1.2 pts</em>
+            </li>
+            <li>
+              <span>At-Risk Accounts</span>
+              <strong>11</strong>
+              <em class="neutral">flat</em>
+            </li>
           </ul>
-          <p>
-            Revenue accelerated after launch day and onboarding completion rose. Biggest drag was trial-to-paid conversion in self-serve.
-          </p>
-        </div>
+
+          <div class="panel-insight">
+            <h2>Top Insight</h2>
+            <p>
+              New onboarding checklist lifted activation for product-led trials, but self-serve conversion dropped after
+              paywall copy changes.
+            </p>
+          </div>
+
+          <div class="signal-grid">
+            <div>
+              <span>Channel Winner</span>
+              <strong>Founder-led LinkedIn</strong>
+            </div>
+            <div>
+              <span>Next Best Action</span>
+              <strong>Fix checkout friction for SMB plans</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="trust-strip container" aria-label="Trusted by growing product teams" data-reveal>
+        <p>Trusted by teams at</p>
+        <ul>
+          <li>AtlasFlow</li>
+          <li>Draftly</li>
+          <li>BeaconOS</li>
+          <li>Northstar Labs</li>
+          <li>Scopebase</li>
+        </ul>
       </section>
 
       <section id="sample-reports" class="section container">
@@ -71,38 +139,95 @@
           <p class="eyebrow">Sample Report Cards</p>
           <h2>Readable snapshots for every growth question.</h2>
         </div>
+
         <div class="cards-grid" data-reveal-group>
           <article class="glass card" data-reveal>
             <h3>Growth Pulse</h3>
-            <p>Track MRR, cash runway, and net retention with one-line movement summaries.</p>
+            <p>Track MRR, cash runway, and net retention with one weekly movement summary.</p>
             <dl>
-              <div><dt>Net New MRR</dt><dd>$12,480</dd></div>
-              <div><dt>Runway</dt><dd>14.7 months</dd></div>
+              <div>
+                <dt>Net New MRR</dt>
+                <dd>$12,480</dd>
+              </div>
+              <div>
+                <dt>Runway</dt>
+                <dd>14.7 months</dd>
+              </div>
             </dl>
+            <div class="meter" aria-hidden="true"><span style="--value: 74%"></span></div>
           </article>
+
           <article class="glass card" data-reveal>
             <h3>Acquisition Lens</h3>
-            <p>Understand CAC and channel quality without opening six separate dashboards.</p>
+            <p>Understand CAC and channel quality without opening six dashboards every Friday.</p>
             <dl>
-              <div><dt>Paid CAC</dt><dd>$138</dd></div>
-              <div><dt>Top Channel</dt><dd>Founder-led LinkedIn</dd></div>
+              <div>
+                <dt>Paid CAC</dt>
+                <dd>$138</dd>
+              </div>
+              <div>
+                <dt>Top Channel</dt>
+                <dd>Founder-led LinkedIn</dd>
+              </div>
             </dl>
+            <div class="meter" aria-hidden="true"><span style="--value: 61%"></span></div>
           </article>
+
           <article class="glass card" data-reveal>
             <h3>Product Signals</h3>
-            <p>Flag activation bottlenecks and usage drops before they turn into churn.</p>
+            <p>Flag activation bottlenecks and usage drops before they become churn risk.</p>
             <dl>
-              <div><dt>Activation Rate</dt><dd>46%</dd></div>
-              <div><dt>Weekly Active Teams</dt><dd>1,920</dd></div>
+              <div>
+                <dt>Activation Rate</dt>
+                <dd>46%</dd>
+              </div>
+              <div>
+                <dt>Weekly Active Teams</dt>
+                <dd>1,920</dd>
+              </div>
             </dl>
+            <div class="meter" aria-hidden="true"><span style="--value: 68%"></span></div>
           </article>
+
           <article class="glass card" data-reveal>
             <h3>Retention Watch</h3>
-            <p>Surface at-risk segments with context from support and billing events.</p>
+            <p>Surface at-risk segments with context from support, billing events, and product usage.</p>
             <dl>
-              <div><dt>Logo Churn</dt><dd>1.8%</dd></div>
-              <div><dt>At-Risk Accounts</dt><dd>11</dd></div>
+              <div>
+                <dt>Logo Churn</dt>
+                <dd>1.8%</dd>
+              </div>
+              <div>
+                <dt>At-Risk Accounts</dt>
+                <dd>11</dd>
+              </div>
             </dl>
+            <div class="meter" aria-hidden="true"><span style="--value: 52%"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="why" class="section container">
+        <div class="section-head">
+          <p class="eyebrow">How It Works</p>
+          <h2>Built for teams that need signal, not spreadsheet archaeology.</h2>
+        </div>
+
+        <div class="why-grid" data-reveal-group>
+          <article class="glass why-card" data-reveal>
+            <span class="step">1</span>
+            <h3>Connect Data Sources</h3>
+            <p>Plug in billing, product analytics, CRM, and support tools with guided setup.</p>
+          </article>
+          <article class="glass why-card" data-reveal>
+            <span class="step">2</span>
+            <h3>Define Priority KPIs</h3>
+            <p>Choose the handful of metrics your team and board actually act on weekly.</p>
+          </article>
+          <article class="glass why-card" data-reveal>
+            <span class="step">3</span>
+            <h3>Get Friday Narrative</h3>
+            <p>Receive a clean digest with movement, drivers, and recommended follow-up actions.</p>
           </article>
         </div>
       </section>
@@ -110,15 +235,29 @@
       <section id="integrations" class="section container integrations-wrap glass">
         <div class="section-head">
           <p class="eyebrow">Integrations</p>
-          <h2>Quiet KPI works where your metrics already live.</h2>
+          <h2>Quiet KPI fits directly into your current reporting stack.</h2>
         </div>
-        <div class="integrations-row" role="list" aria-label="Integrations">
-          <div role="listitem" class="integration-pill"><span>Slack</span></div>
-          <div role="listitem" class="integration-pill"><span>Stripe</span></div>
-          <div role="listitem" class="integration-pill"><span>HubSpot</span></div>
-          <div role="listitem" class="integration-pill"><span>Notion</span></div>
-          <div role="listitem" class="integration-pill"><span>Linear</span></div>
-          <div role="listitem" class="integration-pill"><span>Mixpanel</span></div>
+
+        <div class="logo-marquee" role="list" aria-label="Integrations">
+          <div class="logo-track">
+            <span role="listitem" class="integration-pill">Slack</span>
+            <span role="listitem" class="integration-pill">Stripe</span>
+            <span role="listitem" class="integration-pill">HubSpot</span>
+            <span role="listitem" class="integration-pill">Notion</span>
+            <span role="listitem" class="integration-pill">Linear</span>
+            <span role="listitem" class="integration-pill">Mixpanel</span>
+            <span role="listitem" class="integration-pill">Amplitude</span>
+            <span role="listitem" class="integration-pill">Intercom</span>
+
+            <span role="listitem" class="integration-pill" aria-hidden="true">Slack</span>
+            <span role="listitem" class="integration-pill" aria-hidden="true">Stripe</span>
+            <span role="listitem" class="integration-pill" aria-hidden="true">HubSpot</span>
+            <span role="listitem" class="integration-pill" aria-hidden="true">Notion</span>
+            <span role="listitem" class="integration-pill" aria-hidden="true">Linear</span>
+            <span role="listitem" class="integration-pill" aria-hidden="true">Mixpanel</span>
+            <span role="listitem" class="integration-pill" aria-hidden="true">Amplitude</span>
+            <span role="listitem" class="integration-pill" aria-hidden="true">Intercom</span>
+          </div>
         </div>
       </section>
 
@@ -127,26 +266,30 @@
           <p class="eyebrow">Testimonials</p>
           <h2>Trusted by teams that build fast and report calmly.</h2>
         </div>
+
         <div class="testimonial-carousel glass" aria-live="polite">
           <button class="carousel-control" data-carousel="prev" aria-label="Previous testimonial">&#8592;</button>
           <div class="testimonial-track">
             <article class="testimonial is-active">
               <p>
-                "Quiet KPI replaced our Friday metric fire drills. Now everyone gets one clear story with numbers that match finance."
+                "Quiet KPI replaced our Friday metric fire drills. Leadership now reviews one digest with the same
+                numbers across product and finance."
               </p>
               <h3>Jin Park</h3>
               <span>CEO, AtlasFlow</span>
             </article>
             <article class="testimonial">
               <p>
-                "It feels like having a data lead in our pocket. I know what to ask before Monday standup."
+                "The narrative highlights cause and effect, not just chart movement. Monday standups start with better
+                decisions."
               </p>
               <h3>Natalie Chen</h3>
               <span>Founder, ClarityOps</span>
             </article>
             <article class="testimonial">
               <p>
-                "The weekly digest is concise, honest, and actionable. Our board updates now take half the time."
+                "Board reporting time dropped in half. We spend that time fixing conversion leaks instead of formatting
+                slides."
               </p>
               <h3>Owen Rivera</h3>
               <span>COO, Draftly</span>
@@ -154,6 +297,7 @@
           </div>
           <button class="carousel-control" data-carousel="next" aria-label="Next testimonial">&#8594;</button>
         </div>
+
         <div class="carousel-dots" role="tablist" aria-label="Testimonial slides">
           <button class="dot is-active" data-dot="0" aria-label="Go to testimonial 1"></button>
           <button class="dot" data-dot="1" aria-label="Go to testimonial 2"></button>
@@ -165,11 +309,11 @@
         <div class="section-head pricing-head">
           <div>
             <p class="eyebrow">Pricing</p>
-            <h2>Start light. Scale when your reporting stack grows.</h2>
+            <h2>Start lean. Expand when your reporting stack gets complex.</h2>
           </div>
           <div class="billing-toggle" role="group" aria-label="Billing interval">
-            <button class="toggle-btn is-active" data-billing="monthly">Monthly</button>
-            <button class="toggle-btn" data-billing="yearly">Yearly</button>
+            <button class="toggle-btn is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button class="toggle-btn" data-billing="yearly" aria-pressed="false">Yearly</button>
           </div>
         </div>
 
@@ -183,10 +327,11 @@
             <ul>
               <li>Weekly digest for up to 3 data sources</li>
               <li>Slack and email delivery</li>
-              <li>Trend alerts and narrative summaries</li>
+              <li>Narrative summaries with trend alerts</li>
             </ul>
-            <button class="button button-primary">Start Free Trial</button>
+            <button class="button button-primary" type="button">Start Free Trial</button>
           </article>
+
           <article class="glass price-card featured">
             <p class="badge">Most Popular</p>
             <h3>Growth</h3>
@@ -199,7 +344,21 @@
               <li>Board-ready exports and custom templates</li>
               <li>Priority onboarding with metric mapping</li>
             </ul>
-            <button class="button button-primary">Book Onboarding</button>
+            <button class="button button-primary" type="button">Book Onboarding</button>
+          </article>
+
+          <article class="glass price-card">
+            <h3>Scale</h3>
+            <p class="price"><span data-price-monthly="$249" data-price-yearly="$199">$249</span><small>/seat</small></p>
+            <p class="billing-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly (save 20%)">
+              Billed monthly
+            </p>
+            <ul>
+              <li>Dedicated success manager</li>
+              <li>Custom KPI governance and review workflows</li>
+              <li>Multi-team access controls and SSO</li>
+            </ul>
+            <button class="button button-primary" type="button">Contact Sales</button>
           </article>
         </div>
       </section>
@@ -212,20 +371,32 @@
         <div class="faq-list">
           <details class="glass faq-item">
             <summary>How long does setup take?</summary>
-            <p>Most teams connect core tools and define their KPI set in less than 10 minutes.</p>
+            <p>Most teams connect core tools and define their KPI set in under 10 minutes.</p>
           </details>
           <details class="glass faq-item">
             <summary>Can I customize which metrics are shown?</summary>
-            <p>Yes. You can set primary, secondary, and watchlist metrics for each weekly digest.</p>
+            <p>Yes. You can set primary, secondary, and watchlist metrics for each digest.</p>
           </details>
           <details class="glass faq-item">
             <summary>Do you support board reporting?</summary>
-            <p>Growth plan includes board-ready exports with commentary and week-over-week comparisons.</p>
+            <p>Growth and Scale include board-ready exports with commentary and week-over-week views.</p>
           </details>
           <details class="glass faq-item">
             <summary>What happens after the free trial?</summary>
-            <p>You can continue on Starter or switch to Growth. No data is deleted when you upgrade.</p>
+            <p>You can continue on Starter or switch tiers without losing KPI history.</p>
           </details>
+        </div>
+      </section>
+
+      <section class="section container cta-wrap glass" data-reveal>
+        <div>
+          <p class="eyebrow">Ready to Start</p>
+          <h2>Get your first weekly digest by next Friday.</h2>
+          <p class="cta-copy">Connect your stack once and let Quiet KPI handle weekly metric storytelling.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="button button-primary" type="button">Start Free Trial</button>
+          <button class="button button-ghost" type="button">See Sample Digest</button>
         </div>
       </section>
     </main>
