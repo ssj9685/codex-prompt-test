@@ -3,6 +3,38 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const scrollButtons = Array.from(document.querySelectorAll('[data-scroll-target]'));
 const scrollProgressBar = document.querySelector('[data-scroll-progress]');
 let roiPresetButtons = [];
+const liveSummary = document.querySelector('[data-live-summary]');
+const livePersonaNode = document.querySelector('[data-live-persona]');
+const liveReadinessNode = document.querySelector('[data-live-readiness]');
+const liveSavingsNode = document.querySelector('[data-live-savings]');
+const livePlanNode = document.querySelector('[data-live-plan]');
+
+function updateLiveSummary() {
+  if (!liveSummary) {
+    return;
+  }
+
+  const persona = document.querySelector('[data-panel-mode]')?.textContent?.trim() || 'Founder';
+  const readiness = document.querySelector('[data-readiness-score]')?.textContent?.trim() || '0';
+  const savings = document.querySelector('[data-roi-value="monthly"]')?.textContent?.trim() || '$0';
+  const plan = document.querySelector('[data-roi-value="plan"]')?.textContent?.trim() || 'Starter';
+
+  if (livePersonaNode) {
+    livePersonaNode.textContent = persona;
+  }
+
+  if (liveReadinessNode) {
+    liveReadinessNode.textContent = readiness;
+  }
+
+  if (liveSavingsNode) {
+    liveSavingsNode.textContent = savings;
+  }
+
+  if (livePlanNode) {
+    livePlanNode.textContent = plan;
+  }
+}
 
 function updateScrollProgress() {
   if (!scrollProgressBar) {
@@ -285,6 +317,8 @@ function setPersonaTab(personaId) {
     void heroPanel.offsetWidth;
     heroPanel.classList.add('is-updating');
   }
+
+  updateLiveSummary();
 }
 
 personaTabs.forEach((tab, index) => {
@@ -719,6 +753,8 @@ function updateReadinessScore() {
       })
     );
   }
+
+  updateLiveSummary();
 }
 
 function applyReadinessPreset(presetName) {
@@ -1211,6 +1247,7 @@ function updateRoi() {
   }
 
   setRecommendedPlan(recommendedPlan);
+  updateLiveSummary();
 }
 
 [roiTeamSize, roiHours, roiRate].forEach((input) => {
@@ -1382,6 +1419,41 @@ if (mobileCta && 'IntersectionObserver' in window) {
   window.addEventListener('scroll', updateMobileCtaTopState, { passive: true });
   window.addEventListener('resize', updateMobileCtaTopState);
   updateMobileCtaTopState();
+}
+
+if (liveSummary && 'IntersectionObserver' in window) {
+  let hideForTop = window.scrollY < 520;
+  let hideForFooter = false;
+
+  const updateLiveSummaryVisibility = () => {
+    const hideForViewport = window.innerWidth <= 920;
+    liveSummary.classList.toggle('is-visible', !(hideForViewport || hideForTop || hideForFooter));
+  };
+
+  const updateLiveSummaryTopState = () => {
+    hideForTop = window.scrollY < 520;
+    updateLiveSummaryVisibility();
+  };
+
+  if (footerNode) {
+    const liveFooterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          hideForFooter = entry.isIntersecting;
+          updateLiveSummaryVisibility();
+        });
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    liveFooterObserver.observe(footerNode);
+  }
+
+  window.addEventListener('scroll', updateLiveSummaryTopState, { passive: true });
+  window.addEventListener('resize', updateLiveSummaryTopState);
+  updateLiveSummaryTopState();
 }
 
 const faqItems = Array.from(document.querySelectorAll('.faq-item'));
