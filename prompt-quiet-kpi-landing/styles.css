@@ -293,6 +293,36 @@ summary:focus-visible {
   margin: 1rem 0 0;
 }
 
+.persona-switch {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.persona-tab {
+  border: 1px solid rgba(42, 74, 92, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  padding: 0.38rem 0.72rem;
+  cursor: pointer;
+}
+
+.persona-tab.is-active {
+  color: var(--primary-strong);
+  border-color: rgba(12, 102, 96, 0.34);
+  background: rgba(215, 244, 239, 0.92);
+}
+
+.persona-copy {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.91rem;
+}
+
 .hero-proof {
   margin: 1.2rem 0 0;
   padding: 0;
@@ -867,6 +897,61 @@ input[type="email"]::placeholder {
   background: var(--primary);
 }
 
+.case-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1rem;
+}
+
+.case-quote {
+  padding: 1.1rem;
+}
+
+.case-quote p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.03rem, 1.9vw, 1.2rem);
+}
+
+.case-quote h3 {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.case-quote span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.case-metrics {
+  padding: 1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.case-metrics div {
+  border-top: 1px solid rgba(37, 72, 90, 0.14);
+  padding-top: 0.55rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.case-metrics div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.case-metrics span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.case-metrics strong {
+  font-size: 1.2rem;
+}
+
 .pricing-head {
   flex-direction: row;
   align-items: flex-end;
@@ -1163,6 +1248,35 @@ input[type="email"]::placeholder {
   gap: 1rem;
 }
 
+.mobile-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0.85rem;
+  margin: 0 auto;
+  width: min(560px, calc(100% - 1.1rem));
+  padding: 0.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(43, 76, 95, 0.22);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 26px rgba(23, 44, 60, 0.2);
+  display: none;
+  gap: 0.45rem;
+  z-index: 40;
+}
+
+.mobile-cta.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-cta .button {
+  flex: 1;
+  padding: 0.7rem 0.88rem;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1259,6 +1373,10 @@ input[type="email"]::placeholder {
     grid-template-columns: 1fr;
   }
 
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+
   .roi-grid {
     grid-template-columns: 1fr;
   }
@@ -1289,6 +1407,14 @@ input[type="email"]::placeholder {
 
   .announcement {
     font-size: 0.86rem;
+  }
+
+  body {
+    padding-bottom: 5.2rem;
+  }
+
+  .mobile-cta {
+    display: flex;
   }
 
   .roi-form label {

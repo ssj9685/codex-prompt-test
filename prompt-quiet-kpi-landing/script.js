@@ -143,6 +143,66 @@ window.addEventListener('scroll', updateCurrentNavSection, { passive: true });
 window.addEventListener('resize', updateCurrentNavSection);
 updateCurrentNavSection();
 
+const personaTabs = Array.from(document.querySelectorAll('[data-persona-tab]'));
+const personaCopy = document.querySelector('[data-persona-copy]');
+const personaMessages = {
+  founder: 'Founder mode: highlights only the 3 metrics that need Monday decisions.',
+  ops: 'Ops mode: emphasizes execution blockers, velocity shifts, and ownership gaps.',
+  finance: 'Finance mode: surfaces cash impact, churn exposure, and forecast confidence.'
+};
+
+function setPersonaTab(personaId) {
+  personaTabs.forEach((tab) => {
+    const active = tab.dataset.personaTab === personaId;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    tab.tabIndex = active ? 0 : -1;
+  });
+
+  if (personaCopy && personaMessages[personaId]) {
+    personaCopy.textContent = personaMessages[personaId];
+  }
+}
+
+personaTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => {
+    setPersonaTab(tab.dataset.personaTab);
+  });
+
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % personaTabs.length;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + personaTabs.length) % personaTabs.length;
+    }
+
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    }
+
+    if (event.key === 'End') {
+      nextIndex = personaTabs.length - 1;
+    }
+
+    const nextTab = personaTabs[nextIndex];
+    setPersonaTab(nextTab.dataset.personaTab);
+    nextTab.focus();
+  });
+});
+
+if (personaTabs.length > 0) {
+  setPersonaTab(personaTabs[0].dataset.personaTab);
+}
+
 const testimonials = Array.from(document.querySelectorAll('.testimonial'));
 const dots = Array.from(document.querySelectorAll('.dot'));
 const controls = Array.from(document.querySelectorAll('[data-carousel]'));
@@ -508,6 +568,51 @@ function updateRoi() {
 });
 
 updateRoi();
+
+const mobileCta = document.querySelector('[data-mobile-cta]');
+const emailField = document.querySelector('#email');
+const footerNode = document.querySelector('footer');
+
+if (mobileCta && 'IntersectionObserver' in window) {
+  let hideForForm = false;
+  let hideForFooter = false;
+
+  const updateMobileCtaState = () => {
+    mobileCta.classList.toggle('is-hidden', hideForForm || hideForFooter);
+  };
+
+  if (emailField) {
+    const formObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          hideForForm = entry.isIntersecting;
+          updateMobileCtaState();
+        });
+      },
+      {
+        threshold: 0.45
+      }
+    );
+
+    formObserver.observe(emailField);
+  }
+
+  if (footerNode) {
+    const footerObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          hideForFooter = entry.isIntersecting;
+          updateMobileCtaState();
+        });
+      },
+      {
+        threshold: 0.15
+      }
+    );
+
+    footerObserver.observe(footerNode);
+  }
+}
 
 const faqItems = Array.from(document.querySelectorAll('.faq-item'));
 

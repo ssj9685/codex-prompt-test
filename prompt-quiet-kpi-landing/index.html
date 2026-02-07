@@ -37,6 +37,7 @@
           <a href="#playground">Playground</a>
           <a href="#why">How It Works</a>
           <a href="#integrations">Integrations</a>
+          <a href="#case-study">Case Study</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -52,6 +53,41 @@
           <p class="hero-copy">
             Quiet KPI connects to your stack, explains what moved, and sends one focused Friday digest with metrics,
             context, and next actions.
+          </p>
+          <div class="persona-switch" role="tablist" aria-label="Team focus">
+            <button
+              class="persona-tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              tabindex="0"
+              data-persona-tab="founder"
+            >
+              Founder
+            </button>
+            <button
+              class="persona-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-persona-tab="ops"
+            >
+              Ops
+            </button>
+            <button
+              class="persona-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-persona-tab="finance"
+            >
+              Finance
+            </button>
+          </div>
+          <p class="persona-copy" data-persona-copy>
+            Founder mode: highlights only the 3 metrics that need Monday decisions.
           </p>
 
           <ul class="hero-proof" aria-label="Key proof points">
@@ -454,6 +490,41 @@
         </div>
       </section>
 
+      <section id="case-study" class="section container">
+        <div class="section-head">
+          <p class="eyebrow">Case Study Snapshot</p>
+          <h2>AtlasFlow reduced reporting overhead by 54% in 5 weeks.</h2>
+        </div>
+        <div class="case-grid">
+          <article class="glass case-quote" data-reveal>
+            <p>
+              “Quiet KPI removed our weekly reporting scramble. Product, growth, and finance now walk into Monday with
+              one aligned narrative and a shared action list.”
+            </p>
+            <h3>Jin Park</h3>
+            <span>CEO, AtlasFlow</span>
+          </article>
+          <div class="glass case-metrics" data-reveal>
+            <div>
+              <span>Reporting Time</span>
+              <strong>-11.5 hrs / week</strong>
+            </div>
+            <div>
+              <span>Board Prep Time</span>
+              <strong>-42%</strong>
+            </div>
+            <div>
+              <span>Forecast Accuracy</span>
+              <strong>+17%</strong>
+            </div>
+            <div>
+              <span>Time to Insight</span>
+              <strong>2.9x faster</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" class="section container">
         <div class="section-head pricing-head">
           <div>
@@ -597,6 +668,11 @@
         <a href="#">Contact</a>
       </div>
     </footer>
+
+    <div class="mobile-cta" data-mobile-cta>
+      <button class="button button-primary" type="button" data-scroll-target="#email">Start Free Trial</button>
+      <button class="button button-ghost" type="button" data-scroll-target="#roi-calculator">Estimate ROI</button>
+    </div>
 
     <script src="script.js"></script>
   </body>
