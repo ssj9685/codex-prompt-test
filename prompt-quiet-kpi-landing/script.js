@@ -210,6 +210,12 @@ const personaConfigs = {
   }
 };
 
+const personaRoiPresets = {
+  founder: { team: 8, hours: 3, rate: 95 },
+  ops: { team: 12, hours: 4.5, rate: 75 },
+  finance: { team: 6, hours: 2.5, rate: 130 }
+};
+
 function setPersonaTab(personaId) {
   const config = personaConfigs[personaId];
   if (!config) {
@@ -890,12 +896,6 @@ updateRoi();
 if (seatCountInput) {
   seatCountInput.addEventListener('input', updatePricingTotals);
 }
-
-const personaRoiPresets = {
-  founder: { team: 8, hours: 3, rate: 95 },
-  ops: { team: 12, hours: 4.5, rate: 75 },
-  finance: { team: 6, hours: 2.5, rate: 130 }
-};
 
 function applyPersonaPreset(personaId) {
   const preset = personaRoiPresets[personaId];
