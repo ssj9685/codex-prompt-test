@@ -9,6 +9,10 @@
       content="Quiet KPI turns noisy dashboards into a clear weekly metric digest for founders."
     />
     <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6b66'/%3E%3Cpath d='M16 42V22h7l9 12 9-12h7v20h-7V33l-9 11-9-11v9h-7z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link
       rel="stylesheet"
       href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap"
     />
@@ -203,6 +207,33 @@
           <li>Northstar Labs</li>
           <li>Scopebase</li>
         </ul>
+      </section>
+
+      <section id="scenarios" class="section container">
+        <div class="section-head">
+          <p class="eyebrow">Use-Case Scenarios</p>
+          <h2>Jump into the workflow your team needs this week.</h2>
+        </div>
+        <div class="scenario-grid" role="list" aria-label="Suggested starter scenarios">
+          <button class="glass scenario-card is-active" type="button" role="listitem" data-scenario="weekly">
+            <span class="scenario-kicker">Weekly Standup</span>
+            <h3>Get one cross-functional status read for Monday.</h3>
+            <p>Keeps founder view, full report set, and revenue snapshot aligned for fast team sync.</p>
+          </button>
+          <button class="glass scenario-card" type="button" role="listitem" data-scenario="acquisition">
+            <span class="scenario-kicker">Acquisition Review</span>
+            <h3>Focus on CAC, conversion movement, and channel quality.</h3>
+            <p>Switches to growth-focused cards and acquisition dashboard framing in one click.</p>
+          </button>
+          <button class="glass scenario-card" type="button" role="listitem" data-scenario="retention">
+            <span class="scenario-kicker">Retention Risk</span>
+            <h3>Surface churn signals before they hit next month.</h3>
+            <p>Highlights ops context, product signal cards, and retention-first narrative cues.</p>
+          </button>
+        </div>
+        <p class="scenario-meta" data-scenario-meta aria-live="polite">
+          Weekly Standup selected. Report cards and dashboard context are set for Monday team sync.
+        </p>
       </section>
 
       <section class="section container">
@@ -721,23 +752,30 @@
             placeholder="Search questions (setup, pricing, board, metrics...)"
             autocomplete="off"
           />
+          <div class="faq-tags" role="toolbar" aria-label="Quick FAQ topics">
+            <button class="faq-tag is-active" type="button" data-faq-tag="" aria-pressed="true">All</button>
+            <button class="faq-tag" type="button" data-faq-tag="setup" aria-pressed="false">Setup</button>
+            <button class="faq-tag" type="button" data-faq-tag="pricing" aria-pressed="false">Pricing</button>
+            <button class="faq-tag" type="button" data-faq-tag="board" aria-pressed="false">Board</button>
+            <button class="faq-tag" type="button" data-faq-tag="metrics" aria-pressed="false">Metrics</button>
+          </div>
           <p class="faq-meta" data-faq-meta aria-live="polite">Showing all questions.</p>
           <p class="faq-empty" data-faq-empty hidden>No matching questions yet. Try terms like setup, pricing, or board.</p>
         </div>
         <div class="faq-list">
-          <details class="glass faq-item">
+          <details class="glass faq-item" data-faq-tags="setup,onboarding">
             <summary>How long does setup take?</summary>
             <p>Most teams connect core tools and define their KPI set in under 10 minutes.</p>
           </details>
-          <details class="glass faq-item">
+          <details class="glass faq-item" data-faq-tags="metrics,customization">
             <summary>Can I customize which metrics are shown?</summary>
             <p>Yes. You can set primary, secondary, and watchlist metrics for each digest.</p>
           </details>
-          <details class="glass faq-item">
+          <details class="glass faq-item" data-faq-tags="board,exports">
             <summary>Do you support board reporting?</summary>
             <p>Growth and Scale include board-ready exports with commentary and week-over-week views.</p>
           </details>
-          <details class="glass faq-item">
+          <details class="glass faq-item" data-faq-tags="pricing,trial,billing">
             <summary>What happens after the free trial?</summary>
             <p>You can continue on Starter or switch tiers without losing KPI history.</p>
           </details>

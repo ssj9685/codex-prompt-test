@@ -588,6 +588,64 @@ input[type="email"]::placeholder {
   letter-spacing: 0.01em;
 }
 
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.scenario-card {
+  appearance: none;
+  border: 1px solid var(--stroke);
+  width: 100%;
+  text-align: left;
+  border-radius: 22px;
+  padding: 1rem;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  display: grid;
+  gap: 0.6rem;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.scenario-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(17, 97, 91, 0.3);
+  box-shadow: 0 14px 28px rgba(22, 43, 58, 0.14);
+}
+
+.scenario-card.is-active {
+  border-color: rgba(9, 91, 85, 0.46);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(223, 247, 243, 0.82));
+  box-shadow: 0 16px 30px rgba(11, 90, 84, 0.18);
+}
+
+.scenario-kicker {
+  color: var(--primary-strong);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 800;
+}
+
+.scenario-card h3 {
+  font-size: 1.12rem;
+}
+
+.scenario-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.scenario-meta {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1408,6 +1466,31 @@ input[type="email"]::placeholder {
   font: inherit;
 }
 
+.faq-tags {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.faq-tag {
+  border: 1px solid rgba(39, 73, 91, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.34rem 0.62rem;
+  cursor: pointer;
+}
+
+.faq-tag.is-active {
+  border-color: rgba(12, 103, 96, 0.34);
+  background: rgba(217, 245, 240, 0.9);
+  color: var(--primary-strong);
+}
+
 .faq-meta {
   margin: 0.45rem 0 0;
   color: var(--muted);
@@ -1597,6 +1680,14 @@ input[type="email"]::placeholder {
   .price-card:last-child {
     grid-column: span 2;
   }
+
+  .scenario-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scenario-card:last-child {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 920px) {
@@ -1723,8 +1814,13 @@ input[type="email"]::placeholder {
   }
 
   .cards-grid,
-  .pricing-grid {
+  .pricing-grid,
+  .scenario-grid {
     grid-template-columns: 1fr;
+  }
+
+  .scenario-card:last-child {
+    grid-column: auto;
   }
 
   .price-card:last-child {

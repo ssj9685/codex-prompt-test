@@ -568,6 +568,8 @@ if (playgroundTabs.length > 0) {
 const reportFilterButtons = Array.from(document.querySelectorAll('[data-report-filter]'));
 const reportCards = Array.from(document.querySelectorAll('[data-report-tags]'));
 const reportMeta = document.querySelector('[data-report-meta]');
+const scenarioButtons = Array.from(document.querySelectorAll('[data-scenario]'));
+const scenarioMetaNode = document.querySelector('[data-scenario-meta]');
 
 function setReportFilter(filterName) {
   reportFilterButtons.forEach((button) => {
@@ -635,6 +637,71 @@ reportFilterButtons.forEach((button) => {
 
 if (reportFilterButtons.length > 0) {
   setReportFilter('all');
+}
+
+const scenarioConfigs = {
+  weekly: {
+    persona: 'founder',
+    filter: 'all',
+    tab: 'revenue',
+    message: 'Weekly Standup selected. Report cards and dashboard context are set for Monday team sync.'
+  },
+  acquisition: {
+    persona: 'founder',
+    filter: 'growth',
+    tab: 'acquisition',
+    message: 'Acquisition Review selected. Growth cards and channel-focused view are now active.'
+  },
+  retention: {
+    persona: 'ops',
+    filter: 'product',
+    tab: 'retention',
+    message: 'Retention Risk selected. Ops context and product-signal cards are now prioritized.'
+  }
+};
+
+function setScenarioCard(scenarioId) {
+  scenarioButtons.forEach((button) => {
+    const active = button.dataset.scenario === scenarioId;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+function applyScenario(scenarioId, options = {}) {
+  const config = scenarioConfigs[scenarioId];
+  if (!config) {
+    return;
+  }
+
+  setScenarioCard(scenarioId);
+  setPersonaTab(config.persona);
+  setReportFilter(config.filter);
+  setPlaygroundTab(config.tab);
+
+  if (scenarioMetaNode) {
+    scenarioMetaNode.textContent = config.message;
+  }
+
+  if (options.scroll === true) {
+    const target = document.querySelector('#sample-reports');
+    if (target) {
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+  }
+}
+
+scenarioButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    applyScenario(button.dataset.scenario, { scroll: true });
+  });
+});
+
+if (scenarioButtons.length > 0) {
+  applyScenario('weekly', { scroll: false });
 }
 
 const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
@@ -727,6 +794,7 @@ const planCards = Array.from(document.querySelectorAll('.price-card[data-plan]')
 const faqSearchInput = document.querySelector('#faq-search');
 const faqMetaNode = document.querySelector('[data-faq-meta]');
 const faqEmptyNode = document.querySelector('[data-faq-empty]');
+const faqTagButtons = Array.from(document.querySelectorAll('[data-faq-tag]'));
 
 function formatCurrency(amount) {
   return new Intl.NumberFormat('en-US', {
@@ -981,13 +1049,15 @@ const faqItems = Array.from(document.querySelectorAll('.faq-item'));
 const faqEntries = faqItems.map((item) => {
   const summaryNode = item.querySelector('summary');
   const bodyNode = item.querySelector('p');
+  const tagsText = item.dataset.faqTags || '';
 
   return {
     item,
     summaryNode,
     bodyNode,
     summaryText: summaryNode?.textContent || '',
-    bodyText: bodyNode?.textContent || ''
+    bodyText: bodyNode?.textContent || '',
+    tagsText
   };
 });
 
@@ -1063,10 +1133,15 @@ if (faqSearchInput) {
     let firstVisibleItem = null;
 
     faqEntries.forEach((entry) => {
-      const { item, summaryNode, bodyNode, summaryText, bodyText } = entry;
+      const { item, summaryNode, bodyNode, summaryText, bodyText, tagsText } = entry;
       const summaryTextLower = summaryText.toLowerCase();
       const bodyTextLower = bodyText.toLowerCase();
-      const visible = query.length === 0 || summaryTextLower.includes(query) || bodyTextLower.includes(query);
+      const tagsLower = tagsText.toLowerCase();
+      const visible =
+        query.length === 0 ||
+        summaryTextLower.includes(query) ||
+        bodyTextLower.includes(query) ||
+        tagsLower.includes(query);
       item.hidden = !visible;
 
       renderFaqHighlight(summaryNode, summaryText, rawQuery);
@@ -1075,7 +1150,11 @@ if (faqSearchInput) {
       if (visible) {
         visibleCount += 1;
 
-        if (query.length > 0 && firstVisibleItem === null && (summaryTextLower.includes(query) || bodyTextLower.includes(query))) {
+        if (
+          query.length > 0 &&
+          firstVisibleItem === null &&
+          (summaryTextLower.includes(query) || bodyTextLower.includes(query) || tagsLower.includes(query))
+        ) {
           firstVisibleItem = item;
         }
       } else {
@@ -1105,8 +1184,61 @@ if (faqSearchInput) {
     if (faqEmptyNode) {
       faqEmptyNode.hidden = visibleCount !== 0;
     }
+
+    if (faqTagButtons.length > 0) {
+      const matchingTag = faqTagButtons.find((button) => (button.dataset.faqTag || '').toLowerCase() === query);
+      faqTagButtons.forEach((button) => {
+        const active = matchingTag ? button === matchingTag : false;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
   });
 }
+
+faqTagButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    if (!faqSearchInput) {
+      return;
+    }
+
+    faqSearchInput.value = button.dataset.faqTag || '';
+    faqSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    faqSearchInput.focus();
+  });
+
+  button.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+    let nextIndex = index;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % faqTagButtons.length;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + faqTagButtons.length) % faqTagButtons.length;
+    }
+
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    }
+
+    if (event.key === 'End') {
+      nextIndex = faqTagButtons.length - 1;
+    }
+
+    const nextButton = faqTagButtons[nextIndex];
+    if (!nextButton) {
+      return;
+    }
+
+    nextButton.focus();
+  });
+});
 
 const emailCaptureForm = document.querySelector('.email-capture');
 const formFeedback = document.querySelector('.form-feedback');
