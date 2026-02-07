@@ -2,6 +2,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 const scrollButtons = Array.from(document.querySelectorAll('[data-scroll-target]'));
 const scrollProgressBar = document.querySelector('[data-scroll-progress]');
+let roiPresetButtons = [];
 
 function updateScrollProgress() {
   if (!scrollProgressBar) {
@@ -976,6 +977,7 @@ const roiTeamOutput = document.querySelector('[data-roi-output="team"]');
 const roiHoursOutput = document.querySelector('[data-roi-output="hours"]');
 const roiMonthlyNode = document.querySelector('[data-roi-value="monthly"]');
 const roiHoursNode = document.querySelector('[data-roi-value="hours"]');
+const roiRangeNode = document.querySelector('[data-roi-value="range"]');
 const roiAnnualNode = document.querySelector('[data-roi-value="annual"]');
 const roiPlanNode = document.querySelector('[data-roi-value="plan"]');
 const roiPaybackNode = document.querySelector('[data-roi-value="payback"]');
@@ -983,6 +985,7 @@ const roiNetNode = document.querySelector('[data-roi-value="net"]');
 const roiPaybackNoteNode = document.querySelector('[data-roi-value="payback-note"]');
 const roiPaybackFillNode = document.querySelector('[data-roi-value="payback-fill"]');
 const roiPaybackCaptionNode = document.querySelector('[data-roi-value="payback-caption"]');
+roiPresetButtons = Array.from(document.querySelectorAll('[data-roi-preset]'));
 const planCards = Array.from(document.querySelectorAll('.price-card[data-plan]'));
 const faqSearchInput = document.querySelector('#faq-search');
 const faqMetaNode = document.querySelector('[data-faq-meta]');
@@ -1128,6 +1131,8 @@ function updateRoi() {
   const reductionRate = 0.54;
   const monthlyHoursSaved = teamSize * weeklyHoursPerPerson * 4.33 * reductionRate;
   const monthlyValueSaved = monthlyHoursSaved * hourlyRate;
+  const monthlyRangeMin = monthlyValueSaved * 0.85;
+  const monthlyRangeMax = monthlyValueSaved * 1.15;
   const annualValueSaved = monthlyValueSaved * 12;
   const recommendedPlan = getSuggestedPlan(teamSize);
   const monthlyPlanCost = getPlanMonthlySeatCost(recommendedPlan) * teamSize;
@@ -1149,6 +1154,10 @@ function updateRoi() {
 
   if (roiHoursNode) {
     roiHoursNode.textContent = monthlyHoursSaved.toFixed(1);
+  }
+
+  if (roiRangeNode) {
+    roiRangeNode.textContent = `${formatCurrency(monthlyRangeMin)} - ${formatCurrency(monthlyRangeMax)}`;
   }
 
   if (roiAnnualNode) {
@@ -1206,7 +1215,13 @@ function updateRoi() {
 
 [roiTeamSize, roiHours, roiRate].forEach((input) => {
   if (input) {
-    input.addEventListener('input', updateRoi);
+    input.addEventListener('input', () => {
+      roiPresetButtons.forEach((button) => {
+        button.classList.remove('is-active');
+        button.setAttribute('aria-pressed', 'false');
+      });
+      updateRoi();
+    });
   }
 });
 
@@ -1219,6 +1234,11 @@ if (seatCountInput) {
 function applyPersonaPreset(personaId) {
   const preset = personaRoiPresets[personaId];
   if (!preset) {
+    return;
+  }
+
+  if (roiPresetButtons.length > 0) {
+    setRoiPreset(personaId);
     return;
   }
 
@@ -1239,6 +1259,74 @@ function applyPersonaPreset(personaId) {
       updateRoi();
     }
   });
+}
+
+function setRoiPreset(presetId) {
+  const preset = personaRoiPresets[presetId];
+  if (!preset) {
+    return;
+  }
+
+  if (roiTeamSize) {
+    roiTeamSize.value = String(preset.team);
+  }
+  if (roiHours) {
+    roiHours.value = String(preset.hours);
+  }
+  if (roiRate) {
+    roiRate.value = String(preset.rate);
+  }
+
+  roiPresetButtons.forEach((button) => {
+    const active = button.dataset.roiPreset === presetId;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  updateRoi();
+}
+
+roiPresetButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    setRoiPreset(button.dataset.roiPreset);
+  });
+
+  button.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+    let nextIndex = index;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % roiPresetButtons.length;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + roiPresetButtons.length) % roiPresetButtons.length;
+    }
+
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    }
+
+    if (event.key === 'End') {
+      nextIndex = roiPresetButtons.length - 1;
+    }
+
+    const nextButton = roiPresetButtons[nextIndex];
+    if (!nextButton) {
+      return;
+    }
+
+    nextButton.focus();
+    setRoiPreset(nextButton.dataset.roiPreset);
+  });
+});
+
+if (roiPresetButtons.length > 0) {
+  setRoiPreset('founder');
 }
 
 const mobileCta = document.querySelector('[data-mobile-cta]');

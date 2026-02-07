@@ -1494,6 +1494,35 @@ input[type="email"]::placeholder {
   gap: 1rem;
 }
 
+.roi-controls {
+  display: grid;
+  gap: 0.62rem;
+}
+
+.roi-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.46rem;
+}
+
+.roi-preset {
+  border: 1px solid rgba(39, 74, 92, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.38rem 0.68rem;
+  cursor: pointer;
+}
+
+.roi-preset.is-active {
+  border-color: rgba(10, 101, 94, 0.34);
+  background: rgba(217, 244, 239, 0.9);
+  color: var(--primary-strong);
+}
+
 .roi-form {
   border: 1px solid rgba(40, 74, 93, 0.15);
   border-radius: 16px;
@@ -2099,6 +2128,15 @@ input[type="email"]::placeholder {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.25rem;
+  }
+
+  .roi-presets {
+    gap: 0.34rem;
+  }
+
+  .roi-preset {
+    width: 100%;
+    text-align: left;
   }
 
   .seat-estimator label {
