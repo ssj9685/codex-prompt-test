@@ -33,6 +33,7 @@ scrollButtons.forEach((button) => {
 
 const menuToggle = document.querySelector('.menu-toggle');
 const topbarActions = document.querySelector('.topbar-actions');
+const topNavLinks = Array.from(document.querySelectorAll('.topnav a[href^="#"]'));
 
 function setMobileMenuState(isOpen) {
   if (!menuToggle || !topbarActions) {
@@ -49,8 +50,7 @@ if (menuToggle && topbarActions) {
     setMobileMenuState(!isOpen);
   });
 
-  const navLinks = Array.from(topbarActions.querySelectorAll('a[href^="#"]'));
-  navLinks.forEach((link) => {
+  topNavLinks.forEach((link) => {
     link.addEventListener('click', () => {
       if (window.innerWidth <= 920) {
         setMobileMenuState(false);
@@ -89,6 +89,59 @@ if (menuToggle && topbarActions) {
     }
   });
 }
+
+const navSections = topNavLinks
+  .map((link) => {
+    const selector = link.getAttribute('href');
+    if (!selector) {
+      return null;
+    }
+
+    const node = document.querySelector(selector);
+    if (!node) {
+      return null;
+    }
+
+    return {
+      link,
+      node
+    };
+  })
+  .filter(Boolean);
+
+function setCurrentNavSection(sectionId) {
+  topNavLinks.forEach((link) => {
+    const selector = link.getAttribute('href');
+    const active = selector === `#${sectionId}`;
+    link.classList.toggle('is-current', active);
+    if (active) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+function updateCurrentNavSection() {
+  if (navSections.length === 0) {
+    return;
+  }
+
+  const threshold = window.scrollY + 210;
+  let currentSectionId = navSections[0].node.id;
+
+  navSections.forEach((entry) => {
+    if (entry.node.offsetTop <= threshold) {
+      currentSectionId = entry.node.id;
+    }
+  });
+
+  setCurrentNavSection(currentSectionId);
+}
+
+window.addEventListener('scroll', updateCurrentNavSection, { passive: true });
+window.addEventListener('resize', updateCurrentNavSection);
+updateCurrentNavSection();
 
 const testimonials = Array.from(document.querySelectorAll('.testimonial'));
 const dots = Array.from(document.querySelectorAll('.dot'));
@@ -240,6 +293,63 @@ billingButtons.forEach((btn) => {
 });
 
 setBilling('monthly');
+
+const playgroundTabs = Array.from(document.querySelectorAll('[data-playground-tab]'));
+const playgroundPanels = Array.from(document.querySelectorAll('[data-playground-panel]'));
+
+function setPlaygroundTab(tabId) {
+  playgroundTabs.forEach((tab) => {
+    const active = tab.dataset.playgroundTab === tabId;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    tab.tabIndex = active ? 0 : -1;
+  });
+
+  playgroundPanels.forEach((panel) => {
+    const active = panel.dataset.playgroundPanel === tabId;
+    panel.classList.toggle('is-active', active);
+    panel.hidden = !active;
+  });
+}
+
+playgroundTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => {
+    setPlaygroundTab(tab.dataset.playgroundTab);
+  });
+
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % playgroundTabs.length;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + playgroundTabs.length) % playgroundTabs.length;
+    }
+
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    }
+
+    if (event.key === 'End') {
+      nextIndex = playgroundTabs.length - 1;
+    }
+
+    const nextTab = playgroundTabs[nextIndex];
+    setPlaygroundTab(nextTab.dataset.playgroundTab);
+    nextTab.focus();
+  });
+});
+
+if (playgroundTabs.length > 0) {
+  setPlaygroundTab(playgroundTabs[0].dataset.playgroundTab);
+}
 
 const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
 
@@ -399,8 +509,38 @@ function updateRoi() {
 
 updateRoi();
 
+const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+
+faqItems.forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (!item.open) {
+      return;
+    }
+
+    faqItems.forEach((otherItem) => {
+      if (otherItem !== item) {
+        otherItem.open = false;
+      }
+    });
+  });
+});
+
 const emailCaptureForm = document.querySelector('.email-capture');
 const formFeedback = document.querySelector('.form-feedback');
+const blockedEmailDomains = new Set([
+  'gmail.com',
+  'yahoo.com',
+  'hotmail.com',
+  'outlook.com',
+  'icloud.com',
+  'aol.com',
+  'proton.me',
+  'protonmail.com'
+]);
+
+function isValidEmailAddress(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
 
 if (emailCaptureForm && formFeedback) {
   emailCaptureForm.addEventListener('submit', (event) => {
@@ -409,8 +549,14 @@ if (emailCaptureForm && formFeedback) {
     const emailInput = emailCaptureForm.querySelector('input[type="email"]');
     const emailValue = emailInput ? emailInput.value.trim() : '';
 
-    if (!emailValue) {
+    if (!emailValue || !isValidEmailAddress(emailValue)) {
       formFeedback.textContent = 'Please enter a valid work email.';
+      return;
+    }
+
+    const domain = emailValue.split('@')[1]?.toLowerCase() || '';
+    if (blockedEmailDomains.has(domain)) {
+      formFeedback.textContent = 'Please use your work email so we can prepare the right KPI template.';
       return;
     }
 

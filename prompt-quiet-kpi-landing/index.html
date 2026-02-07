@@ -34,6 +34,7 @@
       <div class="topbar-actions" id="primary-nav">
         <nav class="topnav" aria-label="Primary">
           <a href="#sample-reports">Reports</a>
+          <a href="#playground">Playground</a>
           <a href="#why">How It Works</a>
           <a href="#integrations">Integrations</a>
           <a href="#pricing">Pricing</a>
@@ -259,6 +260,77 @@
               </div>
             </dl>
             <div class="meter" aria-hidden="true"><span style="--value: 52%"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="playground" class="section container">
+        <div class="section-head">
+          <p class="eyebrow">Interactive Playground</p>
+          <h2>Switch between reporting views your team actually uses.</h2>
+        </div>
+        <div class="playground glass" data-reveal>
+          <div class="playground-tabs" role="tablist" aria-label="Digest views">
+            <button
+              class="playground-tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              tabindex="0"
+              data-playground-tab="revenue"
+            >
+              Revenue
+            </button>
+            <button
+              class="playground-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-playground-tab="acquisition"
+            >
+              Acquisition
+            </button>
+            <button
+              class="playground-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-playground-tab="retention"
+            >
+              Retention
+            </button>
+          </div>
+
+          <article class="playground-panel is-active" data-playground-panel="revenue">
+            <h3>Revenue view</h3>
+            <p>Weekly MRR shifts, expansion and contraction drivers, and forecast confidence in one read.</p>
+            <ul class="playground-metrics">
+              <li><span>Net New MRR</span><strong>$12,480</strong></li>
+              <li><span>Expansion MRR</span><strong>$8,240</strong></li>
+              <li><span>Forecast Confidence</span><strong>88%</strong></li>
+            </ul>
+          </article>
+
+          <article class="playground-panel" data-playground-panel="acquisition" hidden>
+            <h3>Acquisition view</h3>
+            <p>Channel efficiency, CAC movement, and onboarding velocity mapped to true conversion outcomes.</p>
+            <ul class="playground-metrics">
+              <li><span>Paid CAC</span><strong>$138</strong></li>
+              <li><span>Top Converting Channel</span><strong>Founder LinkedIn</strong></li>
+              <li><span>Signup to Activation</span><strong>46%</strong></li>
+            </ul>
+          </article>
+
+          <article class="playground-panel" data-playground-panel="retention" hidden>
+            <h3>Retention view</h3>
+            <p>Risk accounts, product usage drops, and support intensity signals in one shared context.</p>
+            <ul class="playground-metrics">
+              <li><span>Logo Churn</span><strong>1.8%</strong></li>
+              <li><span>At-Risk Accounts</span><strong>11</strong></li>
+              <li><span>Rescue Win Rate</span><strong>42%</strong></li>
+            </ul>
           </article>
         </div>
       </section>

@@ -223,6 +223,22 @@ h3 {
   color: var(--text);
 }
 
+.topnav a.is-current {
+  color: var(--text);
+  position: relative;
+}
+
+.topnav a.is-current::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.24rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+}
+
 .button {
   border: 0;
   border-radius: var(--radius-md);
@@ -647,6 +663,71 @@ input[type="email"]::placeholder {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.playground {
+  padding: 1.2rem;
+}
+
+.playground-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.playground-tab {
+  border: 1px solid rgba(43, 77, 96, 0.21);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  padding: 0.45rem 0.82rem;
+  cursor: pointer;
+}
+
+.playground-tab.is-active {
+  color: var(--primary-strong);
+  background: rgba(215, 245, 239, 0.85);
+  border-color: rgba(12, 103, 97, 0.32);
+}
+
+.playground-panel {
+  border-radius: 16px;
+  border: 1px solid rgba(42, 73, 92, 0.15);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 1rem;
+}
+
+.playground-panel p {
+  margin: 0.55rem 0 0.7rem;
+  color: var(--muted);
+}
+
+.playground-metrics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.playground-metrics li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: 1px solid rgba(44, 77, 95, 0.14);
+  padding-top: 0.45rem;
+}
+
+.playground-metrics span {
+  color: var(--muted);
+}
+
+.playground-metrics strong {
+  color: var(--text);
 }
 
 .why-card {
@@ -1214,6 +1295,15 @@ input[type="email"]::placeholder {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.25rem;
+  }
+
+  .playground-tabs {
+    gap: 0.45rem;
+  }
+
+  .playground-tab {
+    width: 100%;
+    text-align: left;
   }
 
   .hero-proof {
