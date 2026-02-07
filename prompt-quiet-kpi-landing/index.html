@@ -43,6 +43,7 @@
           <a href="#sample-reports">Reports</a>
           <a href="#playground">Playground</a>
           <a href="#why">How It Works</a>
+          <a href="#launch-plan">Launch Plan</a>
           <a href="#integrations">Integrations</a>
           <a href="#case-study">Case Study</a>
           <a href="#pricing">Pricing</a>
@@ -445,6 +446,121 @@
         </div>
       </section>
 
+      <section id="launch-plan" class="section container">
+        <div class="section-head">
+          <p class="eyebrow">Launch Plan</p>
+          <h2>Roll out Quiet KPI in four focused milestones.</h2>
+        </div>
+        <div class="launch-wrap glass" data-reveal>
+          <div class="launch-steps" role="tablist" aria-label="Launch milestones">
+            <button
+              class="launch-step is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              tabindex="0"
+              data-launch-step="week1"
+            >
+              <span>Week 1</span>
+              <strong>Connect Core Stack</strong>
+            </button>
+            <button
+              class="launch-step"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-launch-step="week2"
+            >
+              <span>Week 2</span>
+              <strong>Align KPI Definitions</strong>
+            </button>
+            <button
+              class="launch-step"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-launch-step="week3"
+            >
+              <span>Week 3</span>
+              <strong>Ship Team Digest</strong>
+            </button>
+            <button
+              class="launch-step"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-launch-step="week4"
+            >
+              <span>Week 4</span>
+              <strong>Board Pack Automation</strong>
+            </button>
+          </div>
+
+          <article class="launch-panel is-active" data-launch-panel="week1">
+            <h3>Connect billing, product, CRM, and support in one pass.</h3>
+            <p>Use guided templates to map source fields and validate trend continuity before sharing data broadly.</p>
+            <ul class="launch-checklist">
+              <li>Connect Stripe + analytics source and run schema validation.</li>
+              <li>Map trial, activation, and conversion events to one definition set.</li>
+              <li>Assign one owner per source to prevent future metric drift.</li>
+            </ul>
+            <div class="launch-panel-metrics">
+              <div><span>Setup Time</span><strong>8 minutes</strong></div>
+              <div><span>Sources Connected</span><strong>4</strong></div>
+              <div><span>Data Health</span><strong>97%</strong></div>
+            </div>
+          </article>
+
+          <article class="launch-panel" data-launch-panel="week2" hidden>
+            <h3>Turn metric arguments into one shared operating language.</h3>
+            <p>Standardize each KPI owner, formula, and reporting cadence so product, ops, and finance stay aligned.</p>
+            <ul class="launch-checklist">
+              <li>Finalize primary KPI list with one source of truth per metric.</li>
+              <li>Define watchlist thresholds for fast escalation and clear ownership.</li>
+              <li>Publish KPI glossary directly in each weekly digest.</li>
+            </ul>
+            <div class="launch-panel-metrics">
+              <div><span>KPI Library</span><strong>12 metrics</strong></div>
+              <div><span>Owner Coverage</span><strong>100%</strong></div>
+              <div><span>Alert Rules</span><strong>9 live</strong></div>
+            </div>
+          </article>
+
+          <article class="launch-panel" data-launch-panel="week3" hidden>
+            <h3>Launch one digest format for founders and team leads.</h3>
+            <p>Deliver weekly movement, cause, and next action in a single narrative instead of tool-by-tool screenshots.</p>
+            <ul class="launch-checklist">
+              <li>Enable Founder, Ops, and Finance persona views.</li>
+              <li>Set Friday delivery cadence to Slack + email.</li>
+              <li>Review first 2 digests and tune action prompts.</li>
+            </ul>
+            <div class="launch-panel-metrics">
+              <div><span>Digest Read Rate</span><strong>89%</strong></div>
+              <div><span>Action Items / Week</span><strong>6</strong></div>
+              <div><span>Meeting Prep Saved</span><strong>5.4 hrs</strong></div>
+            </div>
+          </article>
+
+          <article class="launch-panel" data-launch-panel="week4" hidden>
+            <h3>Automate board-ready exports and recurring KPI review.</h3>
+            <p>Create one reusable board packet with commentary so leadership reviews decisions, not spreadsheet formatting.</p>
+            <ul class="launch-checklist">
+              <li>Generate board pack template with variance callouts.</li>
+              <li>Automate monthly export + distribution workflow.</li>
+              <li>Track forecast confidence and churn exposure in one view.</li>
+            </ul>
+            <div class="launch-panel-metrics">
+              <div><span>Board Prep Reduction</span><strong>42%</strong></div>
+              <div><span>Forecast Confidence</span><strong>88%</strong></div>
+              <div><span>Executive Alignment</span><strong>High</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="integrations" class="section container integrations-wrap glass">
         <div class="section-head">
           <p class="eyebrow">Integrations</p>
@@ -732,7 +848,21 @@
               <li><span>Hours reclaimed / month</span><strong data-roi-value="hours">56.1</strong></li>
               <li><span>Annual time value</span><strong data-roi-value="annual">$63,973</strong></li>
               <li><span>Suggested plan</span><strong data-roi-value="plan">Growth</strong></li>
+              <li><span>Estimated payback</span><strong data-roi-value="payback">1.9 months</strong></li>
+              <li><span>Net annual ROI (after plan cost)</span><strong data-roi-value="net">$51,613</strong></li>
             </ul>
+            <div class="roi-payback">
+              <div class="roi-payback-head">
+                <span>Payback speed</span>
+                <strong data-roi-value="payback-note">Fast</strong>
+              </div>
+              <div class="roi-payback-track" aria-hidden="true">
+                <span data-roi-value="payback-fill"></span>
+              </div>
+              <p class="roi-payback-caption" data-roi-value="payback-caption">
+                Compared against a 12-month budget window.
+              </p>
+            </div>
             <button class="button button-primary" type="button" data-scroll-target="#email">Send Me This Estimate</button>
           </div>
         </div>

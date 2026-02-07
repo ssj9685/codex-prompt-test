@@ -467,6 +467,7 @@ function setBilling(type) {
   });
 
   updatePricingTotals();
+  updateRoi();
 }
 
 billingButtons.forEach((btn, index) => {
@@ -565,6 +566,67 @@ if (playgroundTabs.length > 0) {
   setPlaygroundTab(playgroundTabs[0].dataset.playgroundTab);
 }
 
+const launchStepButtons = Array.from(document.querySelectorAll('[data-launch-step]'));
+const launchPanels = Array.from(document.querySelectorAll('[data-launch-panel]'));
+
+function setLaunchStep(stepId) {
+  launchStepButtons.forEach((button) => {
+    const active = button.dataset.launchStep === stepId;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-selected', active ? 'true' : 'false');
+    button.tabIndex = active ? 0 : -1;
+  });
+
+  launchPanels.forEach((panel) => {
+    const active = panel.dataset.launchPanel === stepId;
+    panel.classList.toggle('is-active', active);
+    panel.hidden = !active;
+  });
+}
+
+launchStepButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    setLaunchStep(button.dataset.launchStep);
+  });
+
+  button.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % launchStepButtons.length;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + launchStepButtons.length) % launchStepButtons.length;
+    }
+
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    }
+
+    if (event.key === 'End') {
+      nextIndex = launchStepButtons.length - 1;
+    }
+
+    const nextButton = launchStepButtons[nextIndex];
+    if (!nextButton) {
+      return;
+    }
+
+    setLaunchStep(nextButton.dataset.launchStep);
+    nextButton.focus();
+  });
+});
+
+if (launchStepButtons.length > 0) {
+  setLaunchStep(launchStepButtons[0].dataset.launchStep);
+}
+
 const reportFilterButtons = Array.from(document.querySelectorAll('[data-report-filter]'));
 const reportCards = Array.from(document.querySelectorAll('[data-report-tags]'));
 const reportMeta = document.querySelector('[data-report-meta]');
@@ -644,18 +706,21 @@ const scenarioConfigs = {
     persona: 'founder',
     filter: 'all',
     tab: 'revenue',
+    launchStep: 'week2',
     message: 'Weekly Standup selected. Report cards and dashboard context are set for Monday team sync.'
   },
   acquisition: {
     persona: 'founder',
     filter: 'growth',
     tab: 'acquisition',
+    launchStep: 'week3',
     message: 'Acquisition Review selected. Growth cards and channel-focused view are now active.'
   },
   retention: {
     persona: 'ops',
     filter: 'product',
     tab: 'retention',
+    launchStep: 'week4',
     message: 'Retention Risk selected. Ops context and product-signal cards are now prioritized.'
   }
 };
@@ -678,6 +743,9 @@ function applyScenario(scenarioId, options = {}) {
   setPersonaTab(config.persona);
   setReportFilter(config.filter);
   setPlaygroundTab(config.tab);
+  if (config.launchStep) {
+    setLaunchStep(config.launchStep);
+  }
 
   if (scenarioMetaNode) {
     scenarioMetaNode.textContent = config.message;
@@ -790,6 +858,11 @@ const roiMonthlyNode = document.querySelector('[data-roi-value="monthly"]');
 const roiHoursNode = document.querySelector('[data-roi-value="hours"]');
 const roiAnnualNode = document.querySelector('[data-roi-value="annual"]');
 const roiPlanNode = document.querySelector('[data-roi-value="plan"]');
+const roiPaybackNode = document.querySelector('[data-roi-value="payback"]');
+const roiNetNode = document.querySelector('[data-roi-value="net"]');
+const roiPaybackNoteNode = document.querySelector('[data-roi-value="payback-note"]');
+const roiPaybackFillNode = document.querySelector('[data-roi-value="payback-fill"]');
+const roiPaybackCaptionNode = document.querySelector('[data-roi-value="payback-caption"]');
 const planCards = Array.from(document.querySelectorAll('.price-card[data-plan]'));
 const faqSearchInput = document.querySelector('#faq-search');
 const faqMetaNode = document.querySelector('[data-faq-meta]');
@@ -853,6 +926,19 @@ function parseCurrencyValue(rawValue) {
   const cleaned = (rawValue || '').replace(/[^0-9.]/g, '');
   const parsed = Number(cleaned);
   return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function getPlanMonthlySeatCost(planName) {
+  const normalized = planName.toLowerCase();
+  const targetCard = planCards.find((card) => card.dataset.plan === normalized);
+  const priceNode = targetCard?.querySelector('[data-price-monthly]');
+  if (!priceNode) {
+    return 0;
+  }
+
+  const monthlyPerSeat = parseCurrencyValue(priceNode.dataset.priceMonthly);
+  const yearlyPerSeat = parseCurrencyValue(priceNode.dataset.priceYearly);
+  return activeBilling === 'yearly' ? yearlyPerSeat : monthlyPerSeat;
 }
 
 function updatePricingTotals() {
@@ -923,6 +1009,11 @@ function updateRoi() {
   const monthlyHoursSaved = teamSize * weeklyHoursPerPerson * 4.33 * reductionRate;
   const monthlyValueSaved = monthlyHoursSaved * hourlyRate;
   const annualValueSaved = monthlyValueSaved * 12;
+  const recommendedPlan = getSuggestedPlan(teamSize);
+  const monthlyPlanCost = getPlanMonthlySeatCost(recommendedPlan) * teamSize;
+  const annualPlanCost = monthlyPlanCost * 12;
+  const netAnnualValue = annualValueSaved - annualPlanCost;
+  const paybackMonths = monthlyValueSaved > 0 ? monthlyPlanCost / monthlyValueSaved : Number.POSITIVE_INFINITY;
 
   if (roiTeamOutput) {
     roiTeamOutput.textContent = teamSize.toString();
@@ -945,10 +1036,51 @@ function updateRoi() {
   }
 
   if (roiPlanNode) {
-    roiPlanNode.textContent = getSuggestedPlan(teamSize);
+    roiPlanNode.textContent = recommendedPlan;
   }
 
-  const recommendedPlan = getSuggestedPlan(teamSize);
+  if (roiPaybackNode) {
+    if (!Number.isFinite(paybackMonths)) {
+      roiPaybackNode.textContent = 'N/A';
+    } else if (paybackMonths < 1) {
+      roiPaybackNode.textContent = '<1 month';
+    } else {
+      roiPaybackNode.textContent = `${paybackMonths.toFixed(1)} months`;
+    }
+  }
+
+  if (roiNetNode) {
+    roiNetNode.textContent = formatCurrency(netAnnualValue);
+    roiNetNode.classList.toggle('roi-net-positive', netAnnualValue >= 0);
+    roiNetNode.classList.toggle('roi-net-negative', netAnnualValue < 0);
+  }
+
+  if (roiPaybackNoteNode) {
+    if (!Number.isFinite(paybackMonths)) {
+      roiPaybackNoteNode.textContent = 'Unavailable';
+    } else if (paybackMonths <= 1.5) {
+      roiPaybackNoteNode.textContent = 'Very fast';
+    } else if (paybackMonths <= 3) {
+      roiPaybackNoteNode.textContent = 'Fast';
+    } else if (paybackMonths <= 6) {
+      roiPaybackNoteNode.textContent = 'Moderate';
+    } else {
+      roiPaybackNoteNode.textContent = 'Longer horizon';
+    }
+  }
+
+  if (roiPaybackFillNode) {
+    const paybackWindow = 12;
+    const normalized = Number.isFinite(paybackMonths)
+      ? Math.max(6, Math.min(100, ((paybackWindow - Math.min(paybackMonths, paybackWindow)) / paybackWindow) * 100))
+      : 0;
+    roiPaybackFillNode.style.width = `${normalized}%`;
+  }
+
+  if (roiPaybackCaptionNode) {
+    roiPaybackCaptionNode.textContent = `Estimated plan cost ${formatCurrency(monthlyPlanCost)}/mo at ${activeBilling} billing.`;
+  }
+
   setRecommendedPlan(recommendedPlan);
 }
 
@@ -959,7 +1091,6 @@ function updateRoi() {
 });
 
 setBilling('monthly');
-updateRoi();
 
 if (seatCountInput) {
   seatCountInput.addEventListener('input', updatePricingTotals);
