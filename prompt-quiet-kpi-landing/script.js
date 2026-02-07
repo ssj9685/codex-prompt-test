@@ -9,6 +9,25 @@ const liveReadinessNode = document.querySelector('[data-live-readiness]');
 const liveSavingsNode = document.querySelector('[data-live-savings]');
 const livePlanNode = document.querySelector('[data-live-plan]');
 
+function indefiniteArticleFor(value) {
+  return /^[aeiou]/i.test(value.trim()) ? 'an' : 'a';
+}
+
+function updateDynamicNote() {
+  const noteNode = document.querySelector('[data-dynamic-note]');
+  if (!noteNode) {
+    return;
+  }
+
+  const persona = document.querySelector('[data-panel-mode]')?.textContent?.trim() || 'Founder';
+  const plan = document.querySelector('[data-roi-value="plan"]')?.textContent?.trim() || 'Growth';
+  const readiness = (document.querySelector('[data-readiness-status]')?.textContent?.trim() || 'Foundational').toLowerCase();
+  const personaArticle = indefiniteArticleFor(persona);
+  const readinessArticle = indefiniteArticleFor(readiness);
+  noteNode.textContent =
+    `You will receive ${personaArticle} ${persona} digest sample, a ${plan} rollout recommendation, and ${readinessArticle} ${readiness} readiness action plan.`;
+}
+
 function updateLiveSummary() {
   if (!liveSummary) {
     return;
@@ -34,6 +53,8 @@ function updateLiveSummary() {
   if (livePlanNode) {
     livePlanNode.textContent = plan;
   }
+
+  updateDynamicNote();
 }
 
 function updateScrollProgress() {
@@ -677,6 +698,8 @@ const readinessFillNode = document.querySelector('[data-readiness-fill]');
 const readinessCopyNode = document.querySelector('[data-readiness-copy]');
 const readinessActionsNode = document.querySelector('[data-readiness-actions]');
 const readinessCtaButton = document.querySelector('[data-readiness-cta]');
+const copyReadinessButton = document.querySelector('[data-copy-readiness]');
+const copyFeedbackNode = document.querySelector('[data-copy-feedback]');
 
 const readinessPresets = {
   weekly: [true, true, true, false, false],
@@ -776,6 +799,61 @@ readinessChecks.forEach((input) => {
 
 if (readinessChecks.length > 0) {
   updateReadinessScore();
+}
+
+function buildReadinessPlanText() {
+  const persona = document.querySelector('[data-panel-mode]')?.textContent?.trim() || 'Founder';
+  const readinessScore = document.querySelector('[data-readiness-score]')?.textContent?.trim() || '0';
+  const readinessStatus = document.querySelector('[data-readiness-status]')?.textContent?.trim() || 'Foundational';
+  const savings = document.querySelector('[data-roi-value="monthly"]')?.textContent?.trim() || '$0';
+  const plan = document.querySelector('[data-roi-value="plan"]')?.textContent?.trim() || 'Starter';
+  const actions = Array.from(document.querySelectorAll('[data-readiness-actions] li'))
+    .map((item, index) => `${index + 1}. ${item.textContent?.trim() || ''}`)
+    .filter(Boolean);
+
+  return [
+    `Quiet KPI Action Plan (${persona})`,
+    `Readiness: ${readinessScore}/100 (${readinessStatus})`,
+    `Estimated Monthly Savings: ${savings}`,
+    `Suggested Plan: ${plan}`,
+    '',
+    'Next Actions:',
+    ...actions
+  ].join('\n');
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const temp = document.createElement('textarea');
+  temp.value = text;
+  temp.setAttribute('readonly', '');
+  temp.style.position = 'absolute';
+  temp.style.left = '-9999px';
+  document.body.append(temp);
+  temp.select();
+  document.execCommand('copy');
+  temp.remove();
+}
+
+if (copyReadinessButton) {
+  copyReadinessButton.addEventListener('click', async () => {
+    const planText = buildReadinessPlanText();
+
+    try {
+      await copyText(planText);
+      if (copyFeedbackNode) {
+        copyFeedbackNode.textContent = 'Action plan copied. Share it in your next KPI review.';
+      }
+    } catch {
+      if (copyFeedbackNode) {
+        copyFeedbackNode.textContent = 'Unable to copy automatically. Please copy from the page.';
+      }
+    }
+  });
 }
 
 const reportFilterButtons = Array.from(document.querySelectorAll('[data-report-filter]'));

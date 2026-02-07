@@ -404,6 +404,12 @@ input[type="email"]::placeholder {
   font-size: 0.89rem;
 }
 
+.dynamic-note {
+  margin: 0.25rem 0 0;
+  color: var(--primary-strong);
+  font-size: 0.85rem;
+}
+
 .hero-panel {
   border-radius: 18px;
   border: 1px solid rgba(45, 76, 96, 0.21);
@@ -899,6 +905,24 @@ input[type="email"]::placeholder {
   height: 0.46rem;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--accent), var(--primary));
+}
+
+.readiness-actions-row {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.readiness-actions-row .button {
+  justify-self: flex-start;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.84rem;
+}
+
+.copy-feedback {
+  margin: 0;
+  min-height: 1.05rem;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .compare-grid {
