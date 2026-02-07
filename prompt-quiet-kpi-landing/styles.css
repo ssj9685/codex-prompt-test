@@ -37,6 +37,24 @@ body {
   line-height: 1.5;
 }
 
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 120;
+  background: #ffffff;
+  color: var(--text);
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
 .page-bg {
   position: fixed;
   inset: 0;
@@ -53,6 +71,34 @@ body {
 .container {
   width: min(1140px, calc(100% - 2.6rem));
   margin: 0 auto;
+}
+
+.announcement {
+  margin: 0.8rem auto 0;
+  border: 1px solid rgba(38, 68, 85, 0.16);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 0.5rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  align-items: center;
+}
+
+.announcement strong {
+  color: var(--primary-strong);
+}
+
+.announcement a {
+  color: var(--primary-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.announcement a:hover {
+  text-decoration: underline;
 }
 
 .glass {
@@ -98,7 +144,7 @@ h3 {
 }
 
 .topbar {
-  margin-top: 1rem;
+  margin-top: 0.7rem;
   padding: 0.85rem 1.05rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--stroke);
@@ -112,6 +158,12 @@ h3 {
   z-index: 30;
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 24px rgba(23, 40, 56, 0.12);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .brand {
@@ -141,6 +193,18 @@ h3 {
   display: flex;
   align-items: center;
   gap: 1.3rem;
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid rgba(44, 77, 97, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--text);
+  padding: 0.53rem 0.72rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .topnav a,
@@ -396,6 +460,28 @@ input[type="email"]::placeholder {
   font-size: 0.9rem;
 }
 
+.trend-spark {
+  border-radius: 12px;
+  border: 1px solid rgba(39, 72, 89, 0.16);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 0.56rem;
+}
+
+.trend-spark p {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.trend-spark svg {
+  display: block;
+  width: 100%;
+  height: 72px;
+}
+
 .trust-strip {
   margin-top: 1rem;
   border: 1px solid rgba(42, 70, 87, 0.14);
@@ -428,6 +514,47 @@ input[type="email"]::placeholder {
   color: #385164;
   font-weight: 700;
   letter-spacing: 0.01em;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.compare-card {
+  padding: 1.1rem;
+}
+
+.compare-card ul {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.compare-card li {
+  color: var(--muted);
+  padding-left: 1.35rem;
+  position: relative;
+}
+
+.compare-card li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+}
+
+.compare-card.before li::before {
+  content: "-";
+  color: #b85434;
+}
+
+.compare-card.after li::before {
+  content: "+";
+  color: var(--primary-strong);
 }
 
 .section {
@@ -865,14 +992,42 @@ input[type="email"]::placeholder {
     flex-wrap: wrap;
   }
 
-  .topnav {
-    order: 3;
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .topbar-actions {
+    display: none;
     width: 100%;
-    justify-content: center;
-    padding-top: 0.4rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding-top: 0.55rem;
+  }
+
+  .topbar-actions.is-open {
+    display: flex;
+  }
+
+  .topnav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border: 1px solid rgba(43, 76, 95, 0.18);
+    border-radius: 12px;
+    padding: 0.7rem;
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  .topbar-cta {
+    width: 100%;
   }
 
   .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-grid {
     grid-template-columns: 1fr;
   }
 
@@ -894,6 +1049,10 @@ input[type="email"]::placeholder {
 @media (max-width: 700px) {
   .container {
     width: min(1140px, calc(100% - 1.2rem));
+  }
+
+  .announcement {
+    font-size: 0.86rem;
   }
 
   .hero-proof {

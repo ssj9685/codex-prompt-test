@@ -15,24 +15,35 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="page-bg" aria-hidden="true"></div>
+
+    <p class="announcement container">
+      <strong>New:</strong> Board-ready weekly pack export is live for Growth and Scale.
+      <a href="#pricing">See plans</a>
+    </p>
 
     <header class="topbar container">
       <a href="#" class="brand" aria-label="Quiet KPI Home">
         <span class="brand-mark" aria-hidden="true"></span>
         Quiet KPI
       </a>
-      <nav class="topnav" aria-label="Primary">
-        <a href="#sample-reports">Reports</a>
-        <a href="#why">How It Works</a>
-        <a href="#integrations">Integrations</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <button class="button button-ghost" type="button">Book a Demo</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <div class="topbar-actions" id="primary-nav">
+        <nav class="topnav" aria-label="Primary">
+          <a href="#sample-reports">Reports</a>
+          <a href="#why">How It Works</a>
+          <a href="#integrations">Integrations</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <button class="button button-ghost topbar-cta" type="button">Book a Demo</button>
+      </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero container glass">
         <div class="hero-content" data-reveal>
           <p class="eyebrow">Founder-Friendly Weekly Metric Digest</p>
@@ -44,15 +55,15 @@
 
           <ul class="hero-proof" aria-label="Key proof points">
             <li>
-              <strong>412</strong>
+              <strong data-count="412">412</strong>
               <span>founder teams onboarded</span>
             </li>
             <li>
-              <strong>8 min</strong>
+              <strong data-count="8" data-suffix=" min">8 min</strong>
               <span>average setup time</span>
             </li>
             <li>
-              <strong>54%</strong>
+              <strong data-count="54" data-suffix="%">54%</strong>
               <span>faster weekly reporting</span>
             </li>
           </ul>
@@ -110,6 +121,26 @@
             </p>
           </div>
 
+          <div class="trend-spark" aria-label="Six week MRR trend">
+            <p>6-week MRR trend</p>
+            <svg viewBox="0 0 320 90" role="img" aria-label="MRR trend line going up">
+              <defs>
+                <linearGradient id="spark-line" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#cc6843"></stop>
+                  <stop offset="100%" stop-color="#0d6b66"></stop>
+                </linearGradient>
+              </defs>
+              <polyline
+                points="4,78 45,70 88,62 130,58 173,45 214,39 258,26 316,15"
+                fill="none"
+                stroke="url(#spark-line)"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></polyline>
+            </svg>
+          </div>
+
           <div class="signal-grid">
             <div>
               <span>Channel Winner</span>
@@ -132,6 +163,31 @@
           <li>Northstar Labs</li>
           <li>Scopebase</li>
         </ul>
+      </section>
+
+      <section class="section container">
+        <div class="section-head">
+          <p class="eyebrow">Before and After</p>
+          <h2>From dashboard noise to one operating narrative.</h2>
+        </div>
+        <div class="compare-grid" data-reveal-group>
+          <article class="glass compare-card before" data-reveal>
+            <h3>Before Quiet KPI</h3>
+            <ul>
+              <li>Friday reporting means stitching screenshots across tools</li>
+              <li>Finance, product, and growth numbers conflict in meetings</li>
+              <li>Insight arrives late, after conversion leaks already grow</li>
+            </ul>
+          </article>
+          <article class="glass compare-card after" data-reveal>
+            <h3>After Quiet KPI</h3>
+            <ul>
+              <li>One weekly digest with aligned KPI definitions and movement</li>
+              <li>Automatic narrative explains what changed and why it matters</li>
+              <li>Leaders start Monday with actions, not spreadsheet cleanup</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <section id="sample-reports" class="section container">
