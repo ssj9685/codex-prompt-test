@@ -1,5 +1,36 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const scrollButtons = Array.from(document.querySelectorAll('[data-scroll-target]'));
+
+scrollButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const selector = button.dataset.scrollTarget;
+    if (!selector) {
+      return;
+    }
+
+    const target = document.querySelector(selector);
+    if (!target) {
+      return;
+    }
+
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'center'
+    });
+
+    if (target.matches('input, textarea, select, button, a[href]')) {
+      target.focus({ preventScroll: true });
+      return;
+    }
+
+    const focusable = target.querySelector('input, textarea, select, button, a[href]');
+    if (focusable) {
+      focusable.focus({ preventScroll: true });
+    }
+  });
+});
+
 const menuToggle = document.querySelector('.menu-toggle');
 const topbarActions = document.querySelector('.topbar-actions');
 
@@ -27,6 +58,25 @@ if (menuToggle && topbarActions) {
     });
   });
 
+  document.addEventListener('click', (event) => {
+    if (window.innerWidth > 920) {
+      return;
+    }
+
+    if (menuToggle.getAttribute('aria-expanded') !== 'true') {
+      return;
+    }
+
+    const clickTarget = event.target;
+    if (!(clickTarget instanceof Node)) {
+      return;
+    }
+
+    if (!topbarActions.contains(clickTarget) && !menuToggle.contains(clickTarget)) {
+      setMobileMenuState(false);
+    }
+  });
+
   window.addEventListener('resize', () => {
     if (window.innerWidth > 920) {
       setMobileMenuState(false);
@@ -43,17 +93,22 @@ if (menuToggle && topbarActions) {
 const testimonials = Array.from(document.querySelectorAll('.testimonial'));
 const dots = Array.from(document.querySelectorAll('.dot'));
 const controls = Array.from(document.querySelectorAll('[data-carousel]'));
+const testimonialCarousel = document.querySelector('.testimonial-carousel');
 let currentIndex = 0;
 let autoRotateTimer;
 
 function setActiveTestimonial(index) {
   testimonials.forEach((item, i) => {
-    item.classList.toggle('is-active', i === index);
+    const isActive = i === index;
+    item.classList.toggle('is-active', isActive);
+    item.setAttribute('aria-hidden', isActive ? 'false' : 'true');
   });
 
   dots.forEach((dot, i) => {
-    dot.classList.toggle('is-active', i === index);
-    dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
+    const isActive = i === index;
+    dot.classList.toggle('is-active', isActive);
+    dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    dot.tabIndex = isActive ? 0 : -1;
   });
 
   currentIndex = index;
@@ -93,11 +148,61 @@ dots.forEach((dot, index) => {
     setActiveTestimonial(index);
     resetCarouselTimer();
   });
+
+  dot.addEventListener('keydown', (event) => {
+    const key = event.key;
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    let targetIndex = index;
+    if (key === 'ArrowRight') {
+      targetIndex = (index + 1) % dots.length;
+    }
+
+    if (key === 'ArrowLeft') {
+      targetIndex = (index - 1 + dots.length) % dots.length;
+    }
+
+    if (key === 'Home') {
+      targetIndex = 0;
+    }
+
+    if (key === 'End') {
+      targetIndex = dots.length - 1;
+    }
+
+    setActiveTestimonial(targetIndex);
+    dots[targetIndex].focus();
+    resetCarouselTimer();
+  });
 });
 
 if (testimonials.length > 0) {
   setActiveTestimonial(0);
   resetCarouselTimer();
+}
+
+if (testimonialCarousel) {
+  testimonialCarousel.addEventListener('mouseenter', () => {
+    window.clearInterval(autoRotateTimer);
+  });
+
+  testimonialCarousel.addEventListener('mouseleave', () => {
+    resetCarouselTimer();
+  });
+
+  testimonialCarousel.addEventListener('focusin', () => {
+    window.clearInterval(autoRotateTimer);
+  });
+
+  testimonialCarousel.addEventListener('focusout', (event) => {
+    if (!testimonialCarousel.contains(event.relatedTarget)) {
+      resetCarouselTimer();
+    }
+  });
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -212,6 +317,87 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window && countNodes.leng
     }
   });
 }
+
+const roiTeamSize = document.querySelector('#roi-team-size');
+const roiHours = document.querySelector('#roi-hours');
+const roiRate = document.querySelector('#roi-rate');
+const roiTeamOutput = document.querySelector('[data-roi-output="team"]');
+const roiHoursOutput = document.querySelector('[data-roi-output="hours"]');
+const roiMonthlyNode = document.querySelector('[data-roi-value="monthly"]');
+const roiHoursNode = document.querySelector('[data-roi-value="hours"]');
+const roiAnnualNode = document.querySelector('[data-roi-value="annual"]');
+const roiPlanNode = document.querySelector('[data-roi-value="plan"]');
+
+function formatCurrency(amount) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0
+  }).format(amount);
+}
+
+function getSuggestedPlan(teamSize) {
+  if (teamSize <= 5) {
+    return 'Starter';
+  }
+
+  if (teamSize <= 14) {
+    return 'Growth';
+  }
+
+  return 'Scale';
+}
+
+function updateRoi() {
+  if (!roiTeamSize || !roiHours || !roiRate) {
+    return;
+  }
+
+  const teamSize = Number(roiTeamSize.value);
+  const weeklyHoursPerPerson = Number(roiHours.value);
+  const hourlyRate = Number(roiRate.value);
+
+  if (!Number.isFinite(teamSize) || !Number.isFinite(weeklyHoursPerPerson) || !Number.isFinite(hourlyRate)) {
+    return;
+  }
+
+  const reductionRate = 0.54;
+  const monthlyHoursSaved = teamSize * weeklyHoursPerPerson * 4.33 * reductionRate;
+  const monthlyValueSaved = monthlyHoursSaved * hourlyRate;
+  const annualValueSaved = monthlyValueSaved * 12;
+
+  if (roiTeamOutput) {
+    roiTeamOutput.textContent = teamSize.toString();
+  }
+
+  if (roiHoursOutput) {
+    roiHoursOutput.textContent = weeklyHoursPerPerson.toFixed(1);
+  }
+
+  if (roiMonthlyNode) {
+    roiMonthlyNode.textContent = formatCurrency(monthlyValueSaved);
+  }
+
+  if (roiHoursNode) {
+    roiHoursNode.textContent = monthlyHoursSaved.toFixed(1);
+  }
+
+  if (roiAnnualNode) {
+    roiAnnualNode.textContent = formatCurrency(annualValueSaved);
+  }
+
+  if (roiPlanNode) {
+    roiPlanNode.textContent = getSuggestedPlan(teamSize);
+  }
+}
+
+[roiTeamSize, roiHours, roiRate].forEach((input) => {
+  if (input) {
+    input.addEventListener('input', updateRoi);
+  }
+});
+
+updateRoi();
 
 const emailCaptureForm = document.querySelector('.email-capture');
 const formFeedback = document.querySelector('.form-feedback');

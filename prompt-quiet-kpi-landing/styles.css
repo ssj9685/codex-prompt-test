@@ -29,6 +29,10 @@ body {
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Satoshi", "Avenir Next", "Segoe UI", sans-serif;
   color: var(--text);
@@ -578,6 +582,22 @@ input[type="email"]::placeholder {
   padding: 1.15rem;
 }
 
+.card,
+.why-card,
+.compare-card,
+.price-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.card:hover,
+.why-card:hover,
+.compare-card:hover,
+.price-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(15, 86, 102, 0.26);
+  box-shadow: 0 15px 30px rgba(20, 41, 56, 0.14);
+}
+
 .card p {
   color: var(--muted);
   margin: 0.75rem 0 0.95rem;
@@ -804,6 +824,137 @@ input[type="email"]::placeholder {
   margin-top: 1rem;
 }
 
+.roi-wrap {
+  padding: clamp(1.2rem, 2.8vw, 1.9rem);
+}
+
+.roi-head p {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.roi-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1rem;
+}
+
+.roi-form {
+  border: 1px solid rgba(40, 74, 93, 0.15);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.roi-form label {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.roi-form label span {
+  color: var(--primary-strong);
+  font-weight: 700;
+}
+
+.roi-form input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(26, 71, 90, 0.18);
+}
+
+.roi-form input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  cursor: pointer;
+  box-shadow: 0 4px 11px rgba(22, 57, 74, 0.24);
+}
+
+.roi-form input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  cursor: pointer;
+  box-shadow: 0 4px 11px rgba(22, 57, 74, 0.24);
+}
+
+.roi-form input[type="number"] {
+  width: min(220px, 100%);
+  border: 1px solid rgba(40, 75, 94, 0.25);
+  border-radius: 12px;
+  padding: 0.68rem 0.8rem;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+.roi-result {
+  border: 1px solid rgba(36, 74, 92, 0.18);
+  border-radius: 16px;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.95), rgba(226, 247, 243, 0.72));
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+}
+
+.roi-kicker {
+  margin: 0;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.roi-value {
+  margin: 0;
+  font-family: "Clash Display", "Satoshi", sans-serif;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1;
+}
+
+.roi-result ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.roi-result li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: 1px solid rgba(35, 72, 90, 0.14);
+  padding-top: 0.55rem;
+}
+
+.roi-result span {
+  color: var(--muted);
+}
+
+.roi-result strong {
+  color: var(--text);
+}
+
 .price-card {
   position: relative;
   padding: 1.1rem;
@@ -1027,6 +1178,10 @@ input[type="email"]::placeholder {
     grid-template-columns: 1fr;
   }
 
+  .roi-grid {
+    grid-template-columns: 1fr;
+  }
+
   .compare-grid {
     grid-template-columns: 1fr;
   }
@@ -1053,6 +1208,12 @@ input[type="email"]::placeholder {
 
   .announcement {
     font-size: 0.86rem;
+  }
+
+  .roi-form label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
   }
 
   .hero-proof {

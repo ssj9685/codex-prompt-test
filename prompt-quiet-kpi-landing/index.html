@@ -39,7 +39,7 @@
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <button class="button button-ghost topbar-cta" type="button">Book a Demo</button>
+        <button class="button button-ghost topbar-cta" type="button" data-scroll-target="#email">Book a Demo</button>
       </div>
     </header>
 
@@ -355,9 +355,30 @@
         </div>
 
         <div class="carousel-dots" role="tablist" aria-label="Testimonial slides">
-          <button class="dot is-active" data-dot="0" aria-label="Go to testimonial 1"></button>
-          <button class="dot" data-dot="1" aria-label="Go to testimonial 2"></button>
-          <button class="dot" data-dot="2" aria-label="Go to testimonial 3"></button>
+          <button
+            class="dot is-active"
+            data-dot="0"
+            role="tab"
+            aria-selected="true"
+            aria-label="Go to testimonial 1"
+            tabindex="0"
+          ></button>
+          <button
+            class="dot"
+            data-dot="1"
+            role="tab"
+            aria-selected="false"
+            aria-label="Go to testimonial 2"
+            tabindex="-1"
+          ></button>
+          <button
+            class="dot"
+            data-dot="2"
+            role="tab"
+            aria-selected="false"
+            aria-label="Go to testimonial 3"
+            tabindex="-1"
+          ></button>
         </div>
       </section>
 
@@ -385,7 +406,7 @@
               <li>Slack and email delivery</li>
               <li>Narrative summaries with trend alerts</li>
             </ul>
-            <button class="button button-primary" type="button">Start Free Trial</button>
+            <button class="button button-primary" type="button" data-scroll-target="#email">Start Free Trial</button>
           </article>
 
           <article class="glass price-card featured">
@@ -400,7 +421,7 @@
               <li>Board-ready exports and custom templates</li>
               <li>Priority onboarding with metric mapping</li>
             </ul>
-            <button class="button button-primary" type="button">Book Onboarding</button>
+            <button class="button button-primary" type="button" data-scroll-target="#email">Book Onboarding</button>
           </article>
 
           <article class="glass price-card">
@@ -414,8 +435,47 @@
               <li>Custom KPI governance and review workflows</li>
               <li>Multi-team access controls and SSO</li>
             </ul>
-            <button class="button button-primary" type="button">Contact Sales</button>
+            <button class="button button-primary" type="button" data-scroll-target="#email">Contact Sales</button>
           </article>
+        </div>
+      </section>
+
+      <section id="roi-calculator" class="section container roi-wrap glass" data-reveal>
+        <div class="roi-head">
+          <p class="eyebrow">ROI Estimator</p>
+          <h2>Estimate reporting time and budget recovered every month.</h2>
+          <p>
+            Based on an average 54% reduction in weekly reporting workload from teams using Quiet KPI.
+          </p>
+        </div>
+        <div class="roi-grid">
+          <form class="roi-form" action="#" method="get" onsubmit="return false;">
+            <label for="roi-team-size">
+              Team members involved in weekly KPI reporting:
+              <span data-roi-output="team">8</span>
+            </label>
+            <input id="roi-team-size" name="team-size" type="range" min="2" max="30" step="1" value="8" />
+
+            <label for="roi-hours">
+              Hours per person spent weekly on reporting:
+              <span data-roi-output="hours">3.0</span>
+            </label>
+            <input id="roi-hours" name="hours" type="range" min="1" max="10" step="0.5" value="3" />
+
+            <label for="roi-rate">Blended hourly cost (USD)</label>
+            <input id="roi-rate" name="rate" type="number" min="25" step="5" value="95" inputmode="numeric" />
+          </form>
+
+          <div class="roi-result" aria-live="polite">
+            <p class="roi-kicker">Estimated monthly savings</p>
+            <p class="roi-value" data-roi-value="monthly">$5,331</p>
+            <ul>
+              <li><span>Hours reclaimed / month</span><strong data-roi-value="hours">56.1</strong></li>
+              <li><span>Annual time value</span><strong data-roi-value="annual">$63,973</strong></li>
+              <li><span>Suggested plan</span><strong data-roi-value="plan">Growth</strong></li>
+            </ul>
+            <button class="button button-primary" type="button" data-scroll-target="#email">Send Me This Estimate</button>
+          </div>
         </div>
       </section>
 
@@ -451,8 +511,8 @@
           <p class="cta-copy">Connect your stack once and let Quiet KPI handle weekly metric storytelling.</p>
         </div>
         <div class="cta-actions">
-          <button class="button button-primary" type="button">Start Free Trial</button>
-          <button class="button button-ghost" type="button">See Sample Digest</button>
+          <button class="button button-primary" type="button" data-scroll-target="#email">Start Free Trial</button>
+          <button class="button button-ghost" type="button" data-scroll-target="#sample-reports">See Sample Digest</button>
         </div>
       </section>
     </main>
