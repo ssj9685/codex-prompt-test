@@ -555,6 +555,15 @@
           </div>
         </div>
 
+        <div class="seat-estimator glass">
+          <label for="seat-count">
+            Team seats
+            <strong data-seat-output>8</strong>
+          </label>
+          <input id="seat-count" type="range" min="1" max="40" step="1" value="8" />
+          <p class="seat-meta" data-seat-meta>Estimated spend at monthly billing for 8 seats.</p>
+        </div>
+
         <div class="pricing-grid">
           <article class="glass price-card" data-plan="starter">
             <h3>Starter</h3>
@@ -562,6 +571,11 @@
             <p class="billing-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly (save 20%)">
               Billed monthly
             </p>
+            <p class="team-total">
+              <span>Estimated team total</span>
+              <strong data-plan-total>$392/mo</strong>
+            </p>
+            <p class="seat-savings" data-plan-savings>Switch to yearly and save $960/year.</p>
             <ul>
               <li>Weekly digest for up to 3 data sources</li>
               <li>Slack and email delivery</li>
@@ -577,6 +591,11 @@
             <p class="billing-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly (save 23%)">
               Billed monthly
             </p>
+            <p class="team-total">
+              <span>Estimated team total</span>
+              <strong data-plan-total>$1,032/mo</strong>
+            </p>
+            <p class="seat-savings" data-plan-savings>Switch to yearly and save $2,880/year.</p>
             <ul>
               <li>Unlimited data sources</li>
               <li>Board-ready exports and custom templates</li>
@@ -591,6 +610,11 @@
             <p class="billing-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly (save 20%)">
               Billed monthly
             </p>
+            <p class="team-total">
+              <span>Estimated team total</span>
+              <strong data-plan-total>$1,992/mo</strong>
+            </p>
+            <p class="seat-savings" data-plan-savings>Switch to yearly and save $4,800/year.</p>
             <ul>
               <li>Dedicated success manager</li>
               <li>Custom KPI governance and review workflows</li>
@@ -698,6 +722,7 @@
             autocomplete="off"
           />
           <p class="faq-meta" data-faq-meta aria-live="polite">Showing all questions.</p>
+          <p class="faq-empty" data-faq-empty hidden>No matching questions yet. Try terms like setup, pricing, or board.</p>
         </div>
         <div class="faq-list">
           <details class="glass faq-item">

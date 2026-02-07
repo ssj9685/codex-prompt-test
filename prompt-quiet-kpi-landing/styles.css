@@ -1042,6 +1042,69 @@ input[type="email"]::placeholder {
   margin-top: 1rem;
 }
 
+.seat-estimator {
+  margin-top: 0.7rem;
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.seat-estimator label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.seat-estimator strong {
+  color: var(--primary-strong);
+}
+
+.seat-estimator input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  --progress: 17.95%;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 107, 100, 0.9) 0,
+    rgba(14, 107, 100, 0.9) var(--progress),
+    rgba(26, 71, 90, 0.18) var(--progress),
+    rgba(26, 71, 90, 0.18) 100%
+  );
+  transition: background 160ms ease;
+}
+
+.seat-estimator input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  box-shadow: 0 4px 10px rgba(20, 52, 68, 0.23);
+  cursor: pointer;
+}
+
+.seat-estimator input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  box-shadow: 0 4px 10px rgba(20, 52, 68, 0.23);
+  cursor: pointer;
+}
+
+.seat-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
 .pricing-compare {
   margin-top: 1rem;
   padding: 1rem;
@@ -1069,6 +1132,11 @@ input[type="email"]::placeholder {
   border-top: 0;
   color: var(--text);
   font-weight: 700;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(245, 251, 250, 0.96);
+  backdrop-filter: blur(6px);
 }
 
 .compare-table tbody th {
@@ -1078,6 +1146,22 @@ input[type="email"]::placeholder {
 
 .compare-table td {
   color: var(--text);
+}
+
+.compare-table tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: rgba(245, 251, 250, 0.96);
+  border-right: 1px solid rgba(39, 72, 90, 0.15);
+}
+
+.compare-table thead tr > :first-child {
+  z-index: 3;
+}
+
+.compare-table .is-highlight {
+  background: rgba(220, 245, 240, 0.62);
 }
 
 .roi-wrap {
@@ -1241,6 +1325,30 @@ input[type="email"]::placeholder {
     linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(231, 249, 246, 0.72));
 }
 
+.team-total {
+  margin: 0 0 0.45rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.team-total span {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.team-total strong {
+  color: var(--text);
+  font-size: 1.03rem;
+}
+
+.seat-savings {
+  margin: 0 0 0.85rem;
+  color: var(--primary-strong);
+  font-size: 0.84rem;
+}
+
 .badge {
   margin: 0 0 0.45rem;
   display: inline-block;
@@ -1306,6 +1414,12 @@ input[type="email"]::placeholder {
   font-size: 0.86rem;
 }
 
+.faq-empty {
+  margin: 0.4rem 0 0;
+  color: #915339;
+  font-size: 0.86rem;
+}
+
 .faq-item {
   padding: 0.2rem 0.95rem;
 }
@@ -1323,6 +1437,13 @@ input[type="email"]::placeholder {
 
 .faq-item summary::-webkit-details-marker {
   display: none;
+}
+
+.faq-item mark {
+  background: rgba(255, 219, 126, 0.58);
+  color: #5b330f;
+  border-radius: 0.28rem;
+  padding: 0 0.18rem;
 }
 
 .faq-item summary::after {
@@ -1566,6 +1687,12 @@ input[type="email"]::placeholder {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.25rem;
+  }
+
+  .seat-estimator label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
   }
 
   .playground-tabs {

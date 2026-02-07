@@ -437,8 +437,15 @@ document.addEventListener('visibilitychange', () => {
 const billingButtons = Array.from(document.querySelectorAll('.toggle-btn'));
 const priceNodes = Array.from(document.querySelectorAll('[data-price-monthly]'));
 const noteNodes = Array.from(document.querySelectorAll('.billing-note'));
+const seatCountInput = document.querySelector('#seat-count');
+const seatCountOutput = document.querySelector('[data-seat-output]');
+const seatMetaNode = document.querySelector('[data-seat-meta]');
+const compareTableRows = Array.from(document.querySelectorAll('.compare-table tr'));
+let activeBilling = 'monthly';
 
 function setBilling(type) {
+  activeBilling = type;
+
   billingButtons.forEach((btn) => {
     const active = btn.dataset.billing === type;
     btn.classList.toggle('is-active', active);
@@ -452,15 +459,48 @@ function setBilling(type) {
   noteNodes.forEach((node) => {
     node.textContent = type === 'yearly' ? node.dataset.noteYearly : node.dataset.noteMonthly;
   });
+
+  updatePricingTotals();
 }
 
-billingButtons.forEach((btn) => {
+billingButtons.forEach((btn, index) => {
   btn.addEventListener('click', () => {
     setBilling(btn.dataset.billing);
   });
-});
 
-setBilling('monthly');
+  btn.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % billingButtons.length;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + billingButtons.length) % billingButtons.length;
+    }
+
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    }
+
+    if (event.key === 'End') {
+      nextIndex = billingButtons.length - 1;
+    }
+
+    const nextButton = billingButtons[nextIndex];
+    if (!nextButton) {
+      return;
+    }
+
+    nextButton.focus();
+    setBilling(nextButton.dataset.billing);
+  });
+});
 
 const playgroundTabs = Array.from(document.querySelectorAll('[data-playground-tab]'));
 const playgroundPanels = Array.from(document.querySelectorAll('[data-playground-panel]'));
@@ -680,6 +720,7 @@ const roiPlanNode = document.querySelector('[data-roi-value="plan"]');
 const planCards = Array.from(document.querySelectorAll('.price-card[data-plan]'));
 const faqSearchInput = document.querySelector('#faq-search');
 const faqMetaNode = document.querySelector('[data-faq-meta]');
+const faqEmptyNode = document.querySelector('[data-faq-empty]');
 
 function formatCurrency(amount) {
   return new Intl.NumberFormat('en-US', {
@@ -707,6 +748,87 @@ function setRecommendedPlan(planName) {
   planCards.forEach((card) => {
     const active = card.dataset.plan === normalized;
     card.classList.toggle('is-recommended', active);
+  });
+
+  highlightCompareColumn(normalized);
+}
+
+function highlightCompareColumn(planName) {
+  const map = {
+    starter: 1,
+    growth: 2,
+    scale: 3
+  };
+
+  const targetIndex = map[planName];
+  if (targetIndex === undefined) {
+    return;
+  }
+
+  compareTableRows.forEach((row) => {
+    const cells = Array.from(row.children);
+    cells.forEach((cell) => cell.classList.remove('is-highlight'));
+
+    if (cells[targetIndex]) {
+      cells[targetIndex].classList.add('is-highlight');
+    }
+  });
+}
+
+function parseCurrencyValue(rawValue) {
+  const cleaned = (rawValue || '').replace(/[^0-9.]/g, '');
+  const parsed = Number(cleaned);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function updatePricingTotals() {
+  const seats = seatCountInput ? Number(seatCountInput.value) : 8;
+  const safeSeats = Number.isFinite(seats) && seats > 0 ? seats : 8;
+
+  if (seatCountInput) {
+    const min = Number(seatCountInput.min) || 1;
+    const max = Number(seatCountInput.max) || 40;
+    const percent = ((safeSeats - min) / (max - min)) * 100;
+    const clamped = Math.max(0, Math.min(percent, 100));
+    seatCountInput.style.setProperty('--progress', `${clamped}%`);
+  }
+
+  if (seatCountOutput) {
+    seatCountOutput.textContent = String(safeSeats);
+  }
+
+  if (seatMetaNode) {
+    seatMetaNode.textContent =
+      activeBilling === 'yearly'
+        ? `Estimated spend at yearly billing for ${safeSeats} seats (monthly equivalent).`
+        : `Estimated spend at monthly billing for ${safeSeats} seats.`;
+  }
+
+  planCards.forEach((card) => {
+    const priceNode = card.querySelector('[data-price-monthly]');
+    const totalNode = card.querySelector('[data-plan-total]');
+    const savingsNode = card.querySelector('[data-plan-savings]');
+
+    if (!priceNode || !totalNode || !savingsNode) {
+      return;
+    }
+
+    const monthlyPerSeat = parseCurrencyValue(priceNode.dataset.priceMonthly);
+    const yearlyPerSeat = parseCurrencyValue(priceNode.dataset.priceYearly);
+    const selectedPerSeat = activeBilling === 'yearly' ? yearlyPerSeat : monthlyPerSeat;
+    const totalPerMonth = selectedPerSeat * safeSeats;
+    totalNode.textContent = `${formatCurrency(totalPerMonth)}/mo`;
+
+    const annualSavings = Math.max(0, (monthlyPerSeat - yearlyPerSeat) * 12 * safeSeats);
+    if (annualSavings === 0) {
+      savingsNode.textContent = 'Yearly and monthly rates are equivalent for this selection.';
+      return;
+    }
+
+    savingsNode.textContent =
+      activeBilling === 'yearly'
+        ? `You save ${formatCurrency(annualSavings)}/year at yearly billing.`
+        : `Switch to yearly and save ${formatCurrency(annualSavings)}/year.`;
   });
 }
 
@@ -762,7 +884,12 @@ function updateRoi() {
   }
 });
 
+setBilling('monthly');
 updateRoi();
+
+if (seatCountInput) {
+  seatCountInput.addEventListener('input', updatePricingTotals);
+}
 
 const personaRoiPresets = {
   founder: { team: 8, hours: 3, rate: 95 },
@@ -851,6 +978,68 @@ if (mobileCta && 'IntersectionObserver' in window) {
 }
 
 const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+const faqEntries = faqItems.map((item) => {
+  const summaryNode = item.querySelector('summary');
+  const bodyNode = item.querySelector('p');
+
+  return {
+    item,
+    summaryNode,
+    bodyNode,
+    summaryText: summaryNode?.textContent || '',
+    bodyText: bodyNode?.textContent || ''
+  };
+});
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function renderFaqHighlight(node, originalText, query) {
+  if (!node) {
+    return false;
+  }
+
+  if (query.length === 0) {
+    node.textContent = originalText;
+    return false;
+  }
+
+  const pattern = new RegExp(escapeRegExp(query), 'ig');
+  let hasMatch = false;
+  let cursor = 0;
+  let match = pattern.exec(originalText);
+  const fragment = document.createDocumentFragment();
+
+  while (match) {
+    hasMatch = true;
+    const start = match.index;
+    const end = start + match[0].length;
+
+    if (start > cursor) {
+      fragment.append(originalText.slice(cursor, start));
+    }
+
+    const mark = document.createElement('mark');
+    mark.textContent = originalText.slice(start, end);
+    fragment.append(mark);
+
+    cursor = end;
+    match = pattern.exec(originalText);
+  }
+
+  if (!hasMatch) {
+    node.textContent = originalText;
+    return false;
+  }
+
+  if (cursor < originalText.length) {
+    fragment.append(originalText.slice(cursor));
+  }
+
+  node.replaceChildren(fragment);
+  return true;
+}
 
 faqItems.forEach((item) => {
   item.addEventListener('toggle', () => {
@@ -868,28 +1057,53 @@ faqItems.forEach((item) => {
 
 if (faqSearchInput) {
   faqSearchInput.addEventListener('input', () => {
-    const query = faqSearchInput.value.trim().toLowerCase();
+    const rawQuery = faqSearchInput.value.trim();
+    const query = rawQuery.toLowerCase();
     let visibleCount = 0;
+    let firstVisibleItem = null;
 
-    faqItems.forEach((item) => {
-      const summaryText = item.querySelector('summary')?.textContent?.toLowerCase() || '';
-      const bodyText = item.querySelector('p')?.textContent?.toLowerCase() || '';
-      const visible = query.length === 0 || summaryText.includes(query) || bodyText.includes(query);
+    faqEntries.forEach((entry) => {
+      const { item, summaryNode, bodyNode, summaryText, bodyText } = entry;
+      const summaryTextLower = summaryText.toLowerCase();
+      const bodyTextLower = bodyText.toLowerCase();
+      const visible = query.length === 0 || summaryTextLower.includes(query) || bodyTextLower.includes(query);
       item.hidden = !visible;
+
+      renderFaqHighlight(summaryNode, summaryText, rawQuery);
+      renderFaqHighlight(bodyNode, bodyText, rawQuery);
 
       if (visible) {
         visibleCount += 1;
+
+        if (query.length > 0 && firstVisibleItem === null && (summaryTextLower.includes(query) || bodyTextLower.includes(query))) {
+          firstVisibleItem = item;
+        }
+      } else {
+        item.open = false;
       }
     });
+
+    if (query.length > 0 && firstVisibleItem) {
+      faqItems.forEach((item) => {
+        if (item !== firstVisibleItem) {
+          item.open = false;
+        }
+      });
+      firstVisibleItem.open = true;
+    }
 
     if (faqMetaNode) {
       if (query.length === 0) {
         faqMetaNode.textContent = 'Showing all questions.';
       } else if (visibleCount === 0) {
-        faqMetaNode.textContent = `No matches for "${query}".`;
+        faqMetaNode.textContent = `No matches for "${rawQuery}".`;
       } else {
-        faqMetaNode.textContent = `Showing ${visibleCount} result${visibleCount === 1 ? '' : 's'} for "${query}".`;
+        faqMetaNode.textContent = `Showing ${visibleCount} result${visibleCount === 1 ? '' : 's'} for "${rawQuery}".`;
       }
+    }
+
+    if (faqEmptyNode) {
+      faqEmptyNode.hidden = visibleCount !== 0;
     }
   });
 }
