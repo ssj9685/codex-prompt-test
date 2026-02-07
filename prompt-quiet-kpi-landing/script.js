@@ -627,6 +627,80 @@ if (launchStepButtons.length > 0) {
   setLaunchStep(launchStepButtons[0].dataset.launchStep);
 }
 
+const readinessChecks = Array.from(document.querySelectorAll('[data-readiness-check]'));
+const readinessScoreNode = document.querySelector('[data-readiness-score]');
+const readinessStatusNode = document.querySelector('[data-readiness-status]');
+const readinessFillNode = document.querySelector('[data-readiness-fill]');
+const readinessCopyNode = document.querySelector('[data-readiness-copy]');
+
+const readinessPresets = {
+  weekly: [true, true, true, false, false],
+  acquisition: [true, true, true, false, true],
+  retention: [true, true, true, true, true]
+};
+
+function updateReadinessScore() {
+  if (readinessChecks.length === 0) {
+    return;
+  }
+
+  const total = readinessChecks.length;
+  const checked = readinessChecks.filter((input) => input.checked).length;
+  const score = Math.round((checked / total) * 100);
+
+  if (readinessScoreNode) {
+    readinessScoreNode.textContent = String(score);
+  }
+
+  if (readinessFillNode) {
+    const normalized = Math.max(6, Math.min(100, score));
+    readinessFillNode.style.width = `${normalized}%`;
+  }
+
+  let status = 'Early';
+  let copy = 'Start by connecting core tools and documenting your KPI definitions.';
+
+  if (score >= 80) {
+    status = 'Operational';
+    copy = 'Your cadence is strong. Focus next on automation and board-ready export workflows.';
+  } else if (score >= 60) {
+    status = 'Developing';
+    copy = 'You have momentum. Tighten alert ownership and reporting templates to scale cleanly.';
+  } else if (score >= 40) {
+    status = 'Foundational';
+    copy = 'Your base is in place. Next step is assigning one KPI owner and a weekly decision cadence.';
+  }
+
+  if (readinessStatusNode) {
+    readinessStatusNode.textContent = status;
+  }
+
+  if (readinessCopyNode) {
+    readinessCopyNode.textContent = copy;
+  }
+}
+
+function applyReadinessPreset(presetName) {
+  const preset = readinessPresets[presetName];
+  if (!preset || readinessChecks.length === 0) {
+    return;
+  }
+
+  readinessChecks.forEach((input, index) => {
+    input.checked = Boolean(preset[index]);
+  });
+
+  updateReadinessScore();
+}
+
+readinessChecks.forEach((input) => {
+  input.addEventListener('change', updateReadinessScore);
+});
+
+if (readinessChecks.length > 0) {
+  updateReadinessScore();
+}
+
 const reportFilterButtons = Array.from(document.querySelectorAll('[data-report-filter]'));
 const reportCards = Array.from(document.querySelectorAll('[data-report-tags]'));
 const reportMeta = document.querySelector('[data-report-meta]');
@@ -707,6 +781,7 @@ const scenarioConfigs = {
     filter: 'all',
     tab: 'revenue',
     launchStep: 'week2',
+    readinessPreset: 'weekly',
     message: 'Weekly Standup selected. Report cards and dashboard context are set for Monday team sync.'
   },
   acquisition: {
@@ -714,6 +789,7 @@ const scenarioConfigs = {
     filter: 'growth',
     tab: 'acquisition',
     launchStep: 'week3',
+    readinessPreset: 'acquisition',
     message: 'Acquisition Review selected. Growth cards and channel-focused view are now active.'
   },
   retention: {
@@ -721,6 +797,7 @@ const scenarioConfigs = {
     filter: 'product',
     tab: 'retention',
     launchStep: 'week4',
+    readinessPreset: 'retention',
     message: 'Retention Risk selected. Ops context and product-signal cards are now prioritized.'
   }
 };
@@ -745,6 +822,9 @@ function applyScenario(scenarioId, options = {}) {
   setPlaygroundTab(config.tab);
   if (config.launchStep) {
     setLaunchStep(config.launchStep);
+  }
+  if (config.readinessPreset) {
+    applyReadinessPreset(config.readinessPreset);
   }
 
   if (scenarioMetaNode) {
